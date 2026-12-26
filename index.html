@@ -684,7 +684,26 @@ addEventListener('hashchange',()=>{D.classList.remove('hq-dn');y0=0});
 let tag=null,left=0;const ver=()=>fetch('./',{method:'HEAD',cache:'no-store'}).then(r=>r.ok?r.headers.get('etag'):null).catch(()=>null);setTimeout(async()=>{tag=await ver()},8000);
 document.addEventListener('visibilitychange',async()=>{if(document.hidden){left=Date.now();return}if(!tag||!left||Date.now()-left<6e5)return;const t=await ver();if(!t||t===tag)return;
  const busy=[...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea')].some(i=>i.value!==i.defaultValue)||document.getElementById('hq-move')||document.getElementById('hq-gate');if(!busy)location.reload()});
-window.claude={use:async n=>{ready=ready||gate().then(()=>{live();nudge()});await ready;return n==='db'?db:null}};})();
+/* ---------- Claude on Amith's own plan: a question goes to our `ask` function, which starts a Claude run; the run posts its answer back ---------- */
+const askFn=async(body,signal)=>{const{data}=await sb.auth.getSession(),t=data&&data.session&&data.session.access_token;if(!t)throw Object.assign(new Error('signed out'),{code:'failed'});
+ const r=await fetch(URL_+'/functions/v1/ask',{method:'POST',signal,headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+t},body:JSON.stringify(body)}),v=await r.json().catch(()=>({}));
+ if(!r.ok)throw Object.assign(new Error(v.error||'ask '+r.status),{code:v.code==='rate_limited'?'rate_limited':'failed'});return v};
+const sample=async(prompt,x={})=>{const stop=()=>Object.assign(new Error('stopped'),{code:'cancelled'}),sig=x.signal;if(sig&&sig.aborted)throw stop();
+ /* waiting line in the Ask box; its Stop button stays */
+ const tell=m=>{const n=document.querySelector('#rep .think')?.nextSibling;if(n&&n.nodeType===3)n.nodeValue=m};
+ const text=(typeof prompt==='string'?prompt:JSON.stringify(prompt))+(x.webSearch?'\n\nYou may search the web for this.':'\n\nAnswer from what is given here. Do not search the web.');
+ tell('Sending it to Claude');const{id}=await askFn({prompt:text,kind:/opus|fable/.test(x.model||'')?'deep':'quick'}).catch(e=>{throw e.code?e:Object.assign(e,{code:'failed'})});
+ const t0=Date.now();let was='';for(;;){
+  await new Promise(r=>{const t=setTimeout(r,Date.now()-t0<9e4?1500:4000);sig&&sig.addEventListener('abort',()=>{clearTimeout(t);r()},{once:true})});
+  if(sig&&sig.aborted){askFn({stop:id}).catch(()=>{});throw stop()}
+  const s=Math.round((Date.now()-t0)/1000),m=s<20?'Claude is starting':s<90?'Claude is working on it':'Still working, this one takes longer';if(m!==was)tell(was=m);
+  const{data:a}=await sb.from('asks').select('state,answer').eq('id',id).maybeSingle().then(v=>v,()=>({}));
+  if(a&&a.state==='done')return{text:a.answer,modelApplied:null,sources:[]};
+  if(a&&(a.state==='failed'||a.state==='stopped')||s>1200)throw Object.assign(new Error('no answer'),{code:'failed'})}};
+sample.limits=async()=>({});
+/* switched on once the key is saved; until then the app shows that Claude is not connected */
+let on=null;const canAsk=()=>on=on||askFn({check:true}).then(v=>!!v.ready,()=>null).then(v=>{if(v===null)on=null;return v});
+window.claude={use:async n=>{ready=ready||gate().then(()=>{live();nudge()});await ready;return n==='db'?db:n==='sample'&&await canAsk()?sample:null}};})();
 </script>
 <script>
 try{if(localStorage.getItem('hq-th')==='dark')document.documentElement.dataset.th='dark'}catch{}
@@ -781,7 +800,7 @@ async function run(what,o={}){if(!sample){o.quiet||rep(`<p>Claude is not connect
  catch(e){busy=0;if(o.quiet){}else if(o.auto){if(e?.code&&e.code!=='cancelled')say(ERR[e.code]||'Claude could not react just now.')}else if(e?.code==='cancelled'&&!o.keep)rep('');else rep(`<p>${E(ERR[e?.code]||'Claude could not finish that. Nothing was changed. Please try again.')}</p><p><button class="btn q" data-do="close">Close</button></p>`);if(e?.code==='not_granted')lsave('settings',{on:false}).then(draw)}
  if(queued){const q=queued;queued='';run(q,{auto:1})}}
 /* what you do is collected for three seconds, then sent once */
-let bag=[],bt,queued='';const did=t=>{if(!set().on||!sample)return;bag.push(t);clearTimeout(bt);bt=setTimeout(()=>{const w=bag.join(' Then: ');bag=[];run(w,{auto:1,wait:'Working out what this changes'})},3000)};
+let bag=[],bt,queued='';const did=t=>{if(window.HQ_HOSTED||!set().on||!sample)return;bag.push(t);clearTimeout(bt);bt=setTimeout(()=>{const w=bag.join(' Then: ');bag=[];run(w,{auto:1,wait:'Working out what this changes'})},3000)};
 const outside=()=>{const t=[...D.gaps].sort((a,b)=>need(b.id)-need(a.id)).slice(0,3).map(g=>SN[g.id]).join(', ');run('',{web:1,wait:'Reading what is new in the industry',raw:`Search the web for news from the last 60 days in aerospace, high-speed flight, rockets, airlines and aircraft leasing. Then suggest up to 3 original small projects that one person could finish, each reacting to one specific piece of news. Project test, set by them: two kinds of project are welcome. Kind build: something real that is built, measured or used, needing their own engineering judgement or hands, with a named person or business who could use it; this is the stronger proof. Kind ai: a quick win they finish with AI help in a few hours, which must end as something finished that people can open or see. Never theory or simulation alone. Say how it is tested or shown in the real world. Follow the taste data: offer more of what they lean towards and less of what they lean away from, but still raise something they lean away from when it would help their chances a lot, and say so. Put the real-world test in the steps. Useful skills to show: ${t}. Include at least one project that joins engineering and business.\n\nReply with only JSON: {"say":"one or two short plain sentences on what is changing","changes":[{"do":"idea","title":"under 9 words","line":"one sentence","hours":number,"cost":"₹0","skills":[ids from ${SK.join(', ')}],"track":"aerospace or business","steps":["3 to 6 short steps"],"why":"the news it reacts to, with its date","source":"https URL of that news"}]}. Never invent news or a URL.`})};
 /* ---------- pieces ---------- */
 const seg=(k,o)=>`<div class="seg" role="group">${o.map(([v,t])=>`<button data-set="${k}" data-v="${E(v)}" aria-pressed="${String(S[k])===String(v)}">${E(t)}</button>`).join('')}</div>`;
@@ -923,7 +942,7 @@ function mapLoop(t){const cv=$('#map');if(!cv||S.page!=='ideas'){mraf=0;return}m
  const sel=S.sel.map(i=>N[i]).filter(Boolean);x.lineWidth=1.2;x.strokeStyle=`rgba(${INK()},.6)`;
  sel.forEach((o,i)=>{const[sx,sy,s]=at(o);x.beginPath();x.arc(sx,sy,Math.max(16,s*.7),0,7);x.stroke();const q=sel[i+1];if(q){const[ex,ey]=at(q);x.beginPath();x.moveTo(sx,sy);x.lineTo(ex,ey);x.stroke()}(o.float||[]).forEach(l=>{if(N[l]){const[ex,ey]=at(N[l]);x.setLineDash([4,5]);x.beginPath();x.moveTo(sx,sy);x.lineTo(ex,ey);x.stroke();x.setLineDash([])}})});
  const c=$('#crumb'),p=[];for(let o=N[deep];o;o=N[o.p])p.unshift(o);const key=p.map(o=>o.id).join('>');if(c&&c.dataset.k!==key){c.dataset.k=key;c.innerHTML='<button data-do="zall">Everything</button>'+p.map(o=>`<i>›</i><button data-zoom="${E(o.id)}">${E(o.t.length>26?o.t.slice(0,25)+'…':o.t)}</button>`).join('')}
- if(leaf!==foc){foc=leaf;focT=t}else if(leaf&&t-focT>1500&&set().on&&sample&&!busy&&!split0.has(leaf)&&N[leaf].d<7&&!N[leaf].float&&!D.live[bid(leaf)])explore(leaf,1)}
+ if(leaf!==foc){foc=leaf;focT=t}else if(leaf&&t-focT>1500&&!window.HQ_HOSTED&&set().on&&sample&&!busy&&!split0.has(leaf)&&N[leaf].d<7&&!N[leaf].float&&!D.live[bid(leaf)])explore(leaf,1)}
 const bid=id=>'b-'+hsh(id).toString(36),PT='Projects must be either hands-on builds that are made and tested for real, or quick wins finished with AI help that end as something people can open. Never theory or simulation alone.';
 const who=()=>JSON.stringify({background:'',skills:D.gaps.map(g=>({skill:g.title,level:lvl(g)+'/5',note:g.nowText})),finished:items().filter(isDone).map(i=>i.title),inProgress:items().filter(i=>pg(i).state==='doing').map(i=>i.title),leansTowards:learned().filter(x=>x[1]>.5).slice(0,6).map(x=>FN(x[0])),leansAwayFrom:learned().filter(x=>x[1]<-.5).slice(0,6).map(x=>FN(x[0])),theirThoughts:L('note').slice(-8).map(x=>x.text)});
 function explore(id,auto){const T=tree(),o=T.N[id];if(!o||o.float)return;split0.add(id);const txt=(s,n)=>String(s||'').slice(0,n);
@@ -2669,7 +2688,7 @@ if(V[location.hash.slice(1)])S.page=location.hash.slice(1);draw();
 const got={};let dt;const sub=(c,f)=>db.collection(c).limit(500).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));rev++;got[c]=1;if(['jobs','path_items','path_gaps','path_progress','live','tracking'].every(x=>got[x])){const first=!ready;ready=1;if(first)setTimeout(snap,1500);clearTimeout(dt);dt=setTimeout(()=>draw(first),30);if(first)daily()}},()=>{failed='Your data did not load. Please reopen the app.';if(!ready)draw(1)});
 const map=a=>Object.fromEntries(a.map(({id,...x})=>[id,x]));let dl0=0;
 /* once a day, on opening, if live mode is on */
-function daily(){if(dl0||!ready||!sample||!set().on||set().daily===iso())return;dl0=1;lsave('settings',{daily:iso()});run('They just opened the app for the first time today. Say the one thing that matters most today, given deadlines and what they did last. Make a change only if something should really move.',{auto:1})}
+function daily(){if(window.HQ_HOSTED||dl0||!ready||!sample||!set().on||set().daily===iso())return;dl0=1;lsave('settings',{daily:iso()});run('They just opened the app for the first time today. Say the one thing that matters most today, given deadlines and what they did last. Make a change only if something should really move.',{auto:1})}
 (async()=>{const c=window.claude;if(!c?.use){failed='Open this in Claude to load your data.';draw();return}
  c.use('sample').then(async s=>{sample=s;lim=await s?.limits?.().catch(()=>({}))||{};if(ready){draw();daily()}});
  db=await c.use('db');if(!db){failed='Sign in to Claude to load your data.';draw();return}
