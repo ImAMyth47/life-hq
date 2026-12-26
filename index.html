@@ -534,6 +534,21 @@ const db={collection:c=>{const q={limit:()=>q,orderBy:()=>q,where:()=>q,onSnapsh
   update:async o=>{loc({...(cols[c]&&cols[c][id]||{}),...o});const{error}=await sb.rpc('doc_merge',{p_col:c,p_id:id,p_patch:o});if(error)throw error},
   get:async()=>{const{data,error}=await sb.from('docs').select('data').eq('col',c).eq('id',id).maybeSingle();if(error)throw error;return{exists:!!data,id,data:()=>data?data.data:undefined}},
   delete:async()=>{loc(null);const{error}=await sb.from('docs').delete().eq('col',c).eq('id',id);if(error)throw error}}}};
+/* one-off move of the data: open the page at #import and pick the file. It is written as the signed-in owner, under the same row rules as everything else.
+   Records already here are kept, except the two the app works out for itself. */
+const mover=async()=>{if(location.hash!=='#import'||document.getElementById('hq-move'))return;ready=ready||gate().then(live);await ready;if(document.getElementById('hq-move'))return;
+ const w=el('div',{id:'hq-move'});w.style.cssText=css;const f=el('div');f.style.cssText='display:grid;gap:14px;width:min(360px,86vw)';const h=el('h1',{},'Bring your data in');h.style.cssText='font-weight:500;font-size:30px;margin:0';
+ const m=el('p',{},'Pick the file life-hq-data.json. Nothing already here is lost.');m.style.margin='0';m.setAttribute('role','status');const i=el('input',{type:'file',accept:'.json,application/json'});i.setAttribute('aria-label','Data file');
+ const b=el('button',{},'Back to the app');b.style.cssText='text-align:center;padding:12px 14px;border-radius:14px;border:0;background:#16171b;color:#fff;font:inherit;cursor:pointer';b.onclick=()=>{history.replaceState(null,'','#home');location.reload()};
+ f.append(h,m,i,b);w.append(f);document.body.append(w);
+ i.onchange=async()=>{const file=i.files[0];if(!file)return;i.disabled=b.disabled=true;let done=0;try{m.textContent='Reading the file';const v=JSON.parse(await file.text());
+   if(v.app!=='life-hq'||!Array.isArray(v.rows)||!v.rows.length||v.rows.some(r=>!r||typeof r.col!=='string'||typeof r.id!=='string'||!r.data||typeof r.data!=='object'))throw new Error('file');
+   const have=new Set();for(let from=0;;from+=1000){const{data,error}=await sb.from('docs').select('col,id').order('col').order('id').range(from,from+999);if(error)throw error;data.forEach(r=>have.add(r.col+'/'+r.id));if(data.length<1000)break}
+   const own=new Set(['live/plan','live/tree']),R=v.rows.filter(r=>!have.has(r.col+'/'+r.id)||own.has(r.col+'/'+r.id));
+   for(let n=0;n<R.length;n+=50){const{error}=await sb.from('docs').upsert(R.slice(n,n+50).map(r=>({owner:uid,col:r.col,id:r.id,data:r.data})),{onConflict:'owner,col,id'});if(error)throw error;done=Math.min(R.length,n+50);m.textContent=done+' of '+R.length+' moved'}
+   m.textContent='Done. '+R.length+' records moved'+(v.rows.length>R.length?', '+(v.rows.length-R.length)+' were already here':'')+'.'}
+  catch(e){console.error(e);m.textContent=e.message==='file'||e instanceof SyntaxError?'That is not the right file.':'It stopped after '+done+' records. Pick the file again to carry on.';i.value='';i.disabled=false}b.disabled=false}};
+addEventListener('hashchange',mover);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mover):mover();
 window.hqSignOut=()=>sb.auth.signOut().then(()=>location.reload());
 window.claude={use:async n=>{ready=ready||gate().then(live);await ready;return n==='db'?db:null}};})();
 </script>
