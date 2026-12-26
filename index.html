@@ -676,9 +676,9 @@ const live=()=>{sb.channel('docs').on('postgres_changes',{event:'*',schema:'publ
 /* a phone sleeps and misses live updates: read again when the app comes back */
 let away=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){away=Date.now();return}if(!uid||!away||Date.now()-away<3e4)return;away=0;
  for(const c of Object.keys(cols)){const was=JSON.stringify(cols[c]);try{await load(c)}catch(e){console.error(e);continue}if(JSON.stringify(cols[c])!==was)fire(c)}});
-/* Hevy: the database fetches workouts every 15 minutes by itself (hevy-sync); opening the app, or coming back to it, asks for them right away */
+/* Hevy and the Ultrahuman ring: the database fetches them by itself (hevy-sync, ring-sync); opening the app, or coming back to it, asks for them right away */
 let asked=0;const nudge=async()=>{if(!uid||document.hidden||Date.now()-asked<3e5)return;asked=Date.now();try{const{data}=await sb.auth.getSession(),t=data&&data.session&&data.session.access_token;if(!t)return;
- await fetch(URL_+'/functions/v1/hevy-sync',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+t},body:JSON.stringify({tz:Intl.DateTimeFormat().resolvedOptions().timeZone})})}catch(e){console.warn('hevy-sync',e)}};
+ await Promise.all(['hevy-sync','ring-sync'].map(f=>fetch(URL_+'/functions/v1/'+f,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+t},body:JSON.stringify({tz:Intl.DateTimeFormat().resolvedOptions().timeZone})})))}catch(e){console.warn('hevy-sync',e)}};
 document.addEventListener('visibilitychange',nudge);
 const split=p=>{const i=String(p).indexOf('/');return[p.slice(0,i),p.slice(i+1)]};
 const db={collection:c=>{const q={limit:()=>q,orderBy:()=>q,where:()=>q,onSnapshot:(f,err)=>{(subs[c]=subs[c]||[]).push(f);(cols[c]?Promise.resolve():first(c)).then(()=>f(snap(c)),e=>{console.error(e);err&&err(e)});return()=>{subs[c]=(subs[c]||[]).filter(x=>x!==f)}},
