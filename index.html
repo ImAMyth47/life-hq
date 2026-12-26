@@ -429,26 +429,41 @@ button.ch-s{cursor:pointer;transition:transform .25s}button.ch-s:hover{transform
 .ch-map{position:relative;padding:0;overflow:hidden;height:min(72vh,680px);min-height:420px}
 .ch-map svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .ch-map svg:active{cursor:grabbing}
-.ch-mr{fill:none;stroke:currentColor;stroke-opacity:.06;stroke-dasharray:2 7}
-.ch-ml{fill:none;stroke:currentColor;stroke-opacity:.13;stroke-width:2;stroke-dasharray:3 6}
-.ch-ml[data-on=true]{stroke:var(--or);stroke-opacity:.55;stroke-dasharray:none;stroke-width:2.2}
-.ch-map text{text-anchor:middle;fill:currentColor;font:600 15px/1 inherit;pointer-events:none}
-.ch-map text.x{font:500 10.5px/1 ui-monospace,monospace;opacity:.55;letter-spacing:.04em;text-transform:uppercase}
-.ch-mh circle{fill:color-mix(in srgb,var(--bgc,#fff) 70%,transparent);stroke:currentColor;stroke-opacity:.14}
-.ch-my .h{fill:var(--or);opacity:.1}.ch-my .b{fill:color-mix(in srgb,var(--or) 26%,var(--bgc,#fff))}.ch-my text:first-of-type{font-size:30px;font-weight:500}
+.ch-map{--h0:#e3e8f3;--g1:#3fc9e8;--g2:#3b82f6;--g3:#5b5bf0;--g4:#a472f5;--hs:#f7f9fd;--ht:#33457a}
+:root[data-th=dark] .ch-map{--h0:#1b2030;--g1:#4fd6f0;--g2:#4d8dff;--g3:#7673ff;--g4:#b48cff;--hs:#0b0c10;--ht:#b9c8f5}
+.ch-map text{text-anchor:middle;fill:var(--ht);font:500 15px/1 inherit;pointer-events:none}
+.ch-map text.x{font:500 10px/1 var(--m,ui-monospace,monospace);opacity:.6;letter-spacing:.03em}
 .ch-mn{cursor:pointer;outline:0}
-.ch-mb{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-.ch-mn:hover .ch-mb,.ch-mn:focus-visible .ch-mb{transform:scale(1.1)}
-.ch-mn .h{fill:var(--or);opacity:calc(var(--l,0)*.035)}
-.ch-mn .b{fill:color-mix(in srgb,var(--or) calc(var(--l,0)*8%),color-mix(in srgb,var(--bgc,#fff) 82%,transparent));stroke:currentColor;stroke-opacity:.1}
-.ch-mn .t{fill:none;stroke:currentColor;stroke-opacity:.1;stroke-width:3}
-.ch-mn .a{fill:none;stroke:var(--or);stroke-width:3;stroke-linecap:round}
-.ch-mn .n{font-size:18px}.ch-mn .l{font-weight:500;font-size:14.5px}
-.ch-mn .lk{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.ch-mn[data-lv="1"]{--l:1}.ch-mn[data-lv="2"]{--l:2}.ch-mn[data-lv="3"]{--l:3}.ch-mn[data-lv="4"]{--l:4}.ch-mn[data-lv="5"]{--l:5}
-.ch-mn[data-open=false]{opacity:.45}.ch-mn[data-open=false] .b,.ch-mn[data-sug=true] .b{fill:none;stroke-dasharray:3 4;stroke-opacity:.4}
-.ch-mn[data-sug=true] .b{stroke:var(--or);stroke-opacity:.9}.ch-mn[data-sug=true] .n{fill:var(--or)}
-.ch-mn[data-sel=true] .b{stroke:var(--or);stroke-opacity:1;stroke-width:2.5}
+.hc-bg{pointer-events:none}.hc-lt{fill:none;stroke:var(--ht);stroke-opacity:.09;stroke-width:1}
+.hc path{stroke:var(--hs);stroke-width:1.3;stroke-linejoin:round;transition:filter .35s ease,opacity .45s ease,stroke .3s}
+.hc{transition:opacity .45s ease}
+.hc .s1,.hc .s2,.hc .s3,.hc .s4,.hc .s5,.hc .nw,.hc-you{fill:url(#hcg)}
+.hc .s1{fill-opacity:.46}.hc .s2{fill-opacity:.62}.hc .s3{fill-opacity:.78}.hc .s4{fill-opacity:.9}.hc .s5{fill-opacity:1}
+.hc .gh{fill:var(--h0);fill-opacity:.5}
+.hc .pg{fill:url(#hcg);fill-opacity:calc(.06 + var(--f,0)*.16);animation:hcp 3s ease-in-out infinite}
+.hc[data-st=lock] .gh{fill:transparent;stroke:var(--ht);stroke-opacity:.22;stroke-dasharray:3 3}
+.hc[data-st=sug] .gh{fill:transparent;stroke:var(--g3);stroke-opacity:.8;stroke-dasharray:3 3}.ch-map .hc .pl{fill:var(--g3);font-size:15px}
+.hc:hover path,.hc:focus-visible path{filter:brightness(1.08) saturate(1.2)}
+.hc[data-sel=true] path{filter:saturate(1.25) drop-shadow(0 3px 8px color-mix(in srgb,var(--g3) 45%,transparent))}
+.hcs:has(.hc[data-sel=true]) .hc[data-sel=false]{opacity:.55}
+.hc .nw{transform-box:fill-box;transform-origin:center;animation:hcn 1.2s cubic-bezier(.2,1.5,.4,1) both}
+.hcs.in .hc{transform-box:fill-box;transform-origin:center;animation:hci .9s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--d,0ms)}
+.hcs.in .hc-a,.hcs.in .hc-bg{animation:hcf 1.2s .5s ease both}
+@keyframes hci{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes hcf{from{opacity:0}}
+@keyframes hcn{0%{transform:scale(0);filter:brightness(2)}60%{transform:scale(1.2)}100%{transform:scale(1);filter:none}}
+@keyframes hcp{50%{fill-opacity:.3}}
+.hc-you{stroke:var(--hs);stroke-width:1.3;filter:drop-shadow(0 4px 12px color-mix(in srgb,var(--g3) 50%,transparent))}.ch-map text.hc-lv{fill:#fff;font-size:22px;font-weight:500}
+.ch-map .hc-a text{font:500 11.5px/1 var(--m,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;opacity:.9}.ch-map .hc-a text.x{font-size:9px;letter-spacing:.06em;text-transform:none;opacity:.55}
+.hc-all{display:none}.hcs.zin .hc-all{display:block;animation:hcf .5s ease both}
+.ch-map .hc-all text{font:500 6.2px/1 inherit;fill:var(--ht);paint-order:stroke;stroke:var(--hs);stroke-width:2.4px;stroke-linejoin:round}
+.hc-tip{pointer-events:none;filter:drop-shadow(0 6px 16px rgb(40 60 140/.18))}.hc-tip.on{animation:hct .4s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes hct{from{opacity:0;translate:0 6px}}
+.hc-tip rect{fill:color-mix(in srgb,var(--hs) 92%,transparent);stroke:color-mix(in srgb,var(--g2) 25%,transparent)}.ch-map .hc-tip text{fill:var(--ht);font-size:12.5px;font-weight:600}.ch-map .hc-tip text.x{font-size:9.5px;opacity:.65}
+.ch-mk{position:absolute;left:14px;bottom:12px;display:flex;align-items:center;gap:3px;pointer-events:none}.ch-mk .k{margin-right:8px}
+.ch-mk i{width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,var(--g2),var(--g3))}.ch-mk .s1{opacity:.46}.ch-mk .s2{opacity:.62}.ch-mk .s3{opacity:.78}.ch-mk .s4{opacity:.9}
+@media(max-width:600px){.ch-map .hc-a text{font-size:17px}.ch-map .hc-a text.x{font-size:13px;transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.hc .pg,.hcs.in .hc,.hc .nw,.hcs.in .hc-a,.hcs.in .hc-bg,.hc-tip.on{animation:none}}
 .ch-mz{position:absolute;right:12px;bottom:12px;display:grid;gap:6px}
 @media(max-width:720px){.ch-map{height:62vh}}
 
@@ -2374,24 +2389,41 @@ document.addEventListener('click',v=>{const b=v.target.closest?.('[data-ch^="nod
  if(a==='node'){S.chN=S.chN===x?'':x;draw()}else{const n=chTree().N[x];if(n&&n.train&&!chSkD(n.train).s){const c=CHS.find(c=>c[0]===n.train);chSkAdd('skill',n.train,'',c?c[1]:n.how,'on',1);say('Started. It is on your Now screen each night.');draw()}}});
 setTimeout(chLevels,9000);setInterval(chLevels,30000);
 /* ---------- skill map: the tree as one free-form map, drag to move, wheel or pinch to zoom ---------- */
-const CHC={x:0,y:0,k:0};
-const chPt=()=>innerWidth<600,chW0=()=>chPt()?1250:2050;
-const chLay=T=>{const P={},Lk=[],n=T.B.length,wt=T.B.map(b=>Math.max(2.5,b[2].filter(x=>!x[4]||!T.N[x[4]]).length)),ws=wt.reduce((a,b)=>a+b,0),sx=chPt()?.78:1.35,sy=chPt()?1.3:.67;let acc=0;T.B.forEach(([b,bt,ns],i)=>{const sh=wt[i]/ws*2*Math.PI,a0=-Math.PI/2+acc+sh/2,fan=sh*.36;acc+=sh;const roots=ns.filter(x=>!x[4]||!T.N[x[4]]),hub='b:'+b;
-  P[hub]={x:Math.cos(a0)*150,y:Math.sin(a0)*150,hub:1,t:bt,op:ns.filter(x=>T.N[x[0]].open&&T.N[x[0]].lv>0).length,all:ns.length};Lk.push(['you',hub,1]);
-  roots.forEach((r,j)=>{const a=a0+(roots.length>1?(j/(roots.length-1)-.5)*2*fan:0),R=roots.length>4?310+(j%3)*115:roots.length>2?310+(j%2)*90:330;P[r[0]]={x:Math.cos(a)*R,y:Math.sin(a)*R};Lk.push([hub,r[0],1]);
-   const grow=(pid,a,R)=>{const kids=ns.filter(x=>x[4]===pid);kids.forEach((k,m)=>{const ak=a+(kids.length>1?(m/(kids.length-1)-.5)*.2:0),Rk=R+140;P[k[0]]={x:Math.cos(ak)*Rk,y:Math.sin(ak)*Rk};Lk.push([pid,k[0],T.N[k[0]].open?1:0]);grow(k[0],ak,Rk)})};grow(r[0],a,R)})});
- Object.values(P).forEach(p=>{p.x*=sx;p.y*=sy});P.you={x:0,y:0};return{P,Lk}};
-const chVB=()=>{const el=document.querySelector('.ch-map'),w=el?el.clientWidth:Math.min(innerWidth-32,1180),h=el?el.clientHeight:Math.min(innerHeight*.66,640);if(!CHC.k)CHC.k=w<600?2.1:1.3;const W=chW0()/CHC.k,H=W*h/w;return[CHC.x-W/2,CHC.y-H/2,W,H]};
-const chCam=()=>{const s=document.querySelector('.ch-map svg');if(s)s.setAttribute('viewBox',chVB().map(v=>v.toFixed(1)).join(' '))};
-const chWrap=t=>{const w=String(t).split(' '),o=[''];w.forEach(x=>{if((o[o.length-1]+' '+x).trim().length>15&&o[o.length-1])o.push(x);else o[o.length-1]=(o[o.length-1]+' '+x).trim()});return o.slice(0,3)};
-const chMap=(T,tot,L)=>{const{P,Lk}=chLay(T),C=2*Math.PI*27;
- const link=([a,b,on])=>{const p=P[a],q=P[b];if(!p||!q)return'';const mx=(p.x+q.x)/2*1.04,my=(p.y+q.y)/2*1.04;return`<path class="ch-ml" data-on="${!!on}" d="M${p.x.toFixed(0)} ${p.y.toFixed(0)}Q${mx.toFixed(0)} ${my.toFixed(0)} ${q.x.toFixed(0)} ${q.y.toFixed(0)}"/>`};
- const node=n=>{const p=P[n.id];if(!p)return'';const lb=chWrap(n.t);return`<g class="ch-mn" data-ch="node|${E(n.id)}" data-open="${n.open}" data-sug="${!!n.sug}" data-lv="${Math.min(5,n.lv)}" data-sel="${S.chN===n.id}" role="button" tabindex="0" aria-label="${E(n.t)}, ${n.sug?'suggested':n.open?'level '+n.lv:'locked'}" transform="translate(${p.x.toFixed(0)} ${p.y.toFixed(0)})"><g class="ch-mb"><circle class="h" r="40"/><circle class="b" r="30"/><circle class="s" r="30" fill="url(#chg)"/><circle class="t" r="27"/>${n.open&&!n.sug?`<circle class="a" r="27" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-n.f)).toFixed(1)}" transform="rotate(-90)"/>`:''}${n.sug?'<text class="n" y="7">+</text>':n.open?`<text class="n" y="7">${n.lv}</text>`:'<path class="lk" d="M-5 -1v-3a5 5 0 0 1 10 0v3M-7 -1h14v10h-14z"/>'}</g>${lb.map((l,i)=>`<text class="l" y="${54+i*17}">${E(l)}</text>`).join('')}</g>`};
- return`<div class="g ch-map"><svg viewBox="${chVB().map(v=>v.toFixed(1)).join(' ')}" role="group" aria-label="Your skill map. Drag to move, scroll or pinch to zoom."><defs><radialGradient id="chg" cx="35%" cy="28%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
- ${[150,320,470,620].map(r=>`<ellipse class="ch-mr" rx="${r*(chPt()?.78:1.35)}" ry="${r*(chPt()?1.3:.67)}"/>`).join('')}${Lk.map(link).join('')}
- ${T.B.map(([b,bt])=>{const p=P['b:'+b];return`<g class="ch-mh" transform="translate(${p.x.toFixed(0)} ${p.y.toFixed(0)})"><circle r="34"/><text y="-1">${E(bt)}</text><text class="x" y="14">${p.op} of ${p.all}</text></g>`}).join('')}
- <g class="ch-my"><circle class="h" r="62"/><circle class="b" r="50"/><circle r="50" fill="url(#chg)"/><text y="-4">${L}</text><text class="x" y="16">${E(CHR[Math.min(L,CHR.length-1)])}</text></g>
- ${Object.values(T.N).map(node).join('')}</svg><div class="ch-mz"><button class="x" data-ch="zoom|1.3" aria-label="Zoom in">+</button><button class="x" data-ch="zoom|0.77" aria-label="Zoom out">−</button><button class="x" data-ch="zoom|0" aria-label="Whole map">◎</button></div></div>`};
+const CHC={x:0,y:0,k:0};let CHE=320,CHK='',CHL=null;const CHP={};
+const chPt=()=>innerWidth<600,chW0=()=>{const el=document.querySelector('.ch-map'),w=el?el.clientWidth:Math.min(innerWidth-32,1180),h=el?el.clientHeight:Math.min(innerHeight*.66,640),d=2*CHE+70;return Math.max(d,d*w/h)};
+const chVB=()=>{const el=document.querySelector('.ch-map'),w=el?el.clientWidth:Math.min(innerWidth-32,1180),h=el?el.clientHeight:Math.min(innerHeight*.66,640);if(!CHC.k)CHC.k=1;const W=chW0()/CHC.k,H=W*h/w;return[CHC.x-W/2,CHC.y-H/2,W,H]};
+const chCam=()=>{const s=document.querySelector('.ch-map svg');if(s){s.setAttribute('viewBox',chVB().map(v=>v.toFixed(1)).join(' '));s.classList.toggle('zin',CHC.k>=1.7)}};
+let chTw=0;const chTo=(x,y,k)=>{const a={...CHC},t0=performance.now(),id=++chTw,st=t=>{if(id!==chTw)return;const u=Math.min(1,(t-t0)/420),e=1-Math.pow(1-u,3);CHC.x=a.x+(x-a.x)*e;CHC.y=a.y+(y-a.y)*e;CHC.k=a.k+(k-a.k)*e;chCam();if(u<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+/* honeycomb: every skill is a patch of cells; cells fill as it grows and new ground opens at the edge */
+const HR=13,HH=HR*Math.sqrt(3),chXY=(q,r)=>[HR*1.5*q,HH*(r+q/2)],chHx=(x,y)=>{let d='';for(let k=0;k<6;k++)d+=(k?'L':'M')+(x+Math.cos(k*Math.PI/3)*(HR-1.3)).toFixed(1)+' '+(y+Math.sin(k*Math.PI/3)*(HR-1.3)).toFixed(1);return d+'Z'};
+const chQ=n=>{if(n.sug||!n.open)return{fill:0,pg:0,gh:3};const fill=n.lv*3+Math.floor(n.f*3+1e-6);return{fill,pg:n.lv<10?1:0,gh:2}};
+const chHex=T=>{const ids=Object.values(T.N),sig=T.B.map(b=>b[0]+':'+b[2].map(x=>{const q=chQ(T.N[x[0]]);return x[0]+q.fill+'.'+q.gh}).join(',')).join('|');if(sig===CHK&&CHL)return CHL;
+ const tot=ids.reduce((a,n)=>{const q=chQ(n);return a+q.fill+q.pg+q.gh},0),NR=Math.ceil(Math.sqrt(tot)*1.15)+9,wt=T.B.map(b=>Math.max(3,b[2].length)),ws=wt.reduce((a,b)=>a+b,0),sec=[];let acc=0;wt.forEach(w=>{const sh=w/ws*2*Math.PI;sec.push([acc,sh]);acc+=sh});
+ const area=(x,y)=>{const d=Math.hypot(x,y);if(d<58)return-1;let a=Math.atan2(y,x)+Math.PI/2;if(a<0)a+=2*Math.PI;for(let i=0;i<sec.length;i++){const[s,sh]=sec[i];if(a>=s&&a<s+sh){const e=Math.min(a-s,s+sh-a);return sec.length>1&&Math.sin(Math.min(e,Math.PI/2))*d<13?-1:i}}return-1};
+ const free=sec.map(()=>new Map()),NB=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];for(let q=-NR;q<=NR;q++)for(let r=-NR;r<=NR;r++){const[x,y]=chXY(q,r);if(Math.hypot(x,y)>NR*HH)continue;const i=area(x,y);if(i>=0)free[i].set(q+','+r,[q,r,x,y])}
+ const SKL=[];T.B.forEach(([b,bt,ns],i)=>{const[s,sh]=sec[i],roots=ns.filter(x=>!x[4]||!T.N[x[4]]),pos={};const put=(x,a,R)=>{pos[x[0]]=[a,R];const n=T.N[x[0]],q=chQ(n);SKL.push({n,i,sx:Math.cos(a-Math.PI/2)*R,sy:Math.sin(a-Math.PI/2)*R,q,want:q.fill+q.pg+q.gh,c:[],fr:new Map()});const kids=ns.filter(k=>k[4]===x[0]);kids.forEach((k,m)=>put(k,a+(kids.length>1?(m/(kids.length-1)-.5)*sh*.3:0),R+72))};
+  roots.forEach((x,j)=>put(x,s+sh*(j+.5)/roots.length,roots.length>3?98+(j%2)*66:112))});
+ const take=(S,c)=>{const k=c[0]+','+c[1];free[S.i].delete(k);S.fr.delete(k);SKL.forEach(o=>{if(o!==S&&o.i===S.i)o.fr.delete(k)});S.c.push(c);NB.forEach(([dq,dr])=>{const kk=(c[0]+dq)+','+(c[1]+dr),f=free[S.i].get(kk);if(f)S.fr.set(kk,f)})};
+ const best=(S,pool)=>{let b=null,bd=1e18;pool.forEach(c=>{const d=(c[2]-S.sx)**2+(c[3]-S.sy)**2;if(d<bd){bd=d;b=c}});return b};
+ const mx=SKL.reduce((a,S)=>Math.max(a,S.want),0);for(let r=0;r<mx;r++)SKL.forEach(S=>{if(S.c.length>=S.want)return;const c=(S.fr.size&&best(S,S.fr))||best(S,free[S.i]);if(c)take(S,c)});
+ let ext=120;const out={S:{},A:[]};SKL.forEach(S=>{let cx=0,cy=0;S.c.forEach(c=>{cx+=c[2];cy+=c[3];ext=Math.max(ext,Math.hypot(c[2],c[3]))});const m=S.c.length||1;out.S[S.n.id]={c:S.c,q:S.q,cx:cx/m,cy:cy/m,i:S.i}});
+ T.B.forEach(([b,bt,ns],i)=>{const[s,sh]=sec[i],a=s+sh/2-Math.PI/2;let R=0;SKL.forEach(S=>{if(S.i===i)S.c.forEach(c=>{R=Math.max(R,Math.hypot(c[2],c[3]))})});out.A.push({t:bt,x:Math.cos(a)*(R+34),y:Math.sin(a)*(R+34)+4,on:ns.filter(x=>T.N[x[0]].open&&!T.N[x[0]].sug&&T.N[x[0]].xp>0).length,all:ns.length})});
+ out.ext=ext+52;out.cells=SKL.reduce((a,S)=>a+S.q.fill,0);CHE=out.ext;CHK=sig;CHL=out;return out};
+const chMap=(T,tot,L)=>{const H=chHex(T),first=!S.chHC;S.chHC=1;let up=0;
+ const sk=(n,ix)=>{const h=H.S[n.id];if(!h||!h.c.length)return'';const{fill,pg}=h.q,B=['','','','',''],was=CHP[n.id];let nw='',pgd='',gh='';
+  h.c.forEach((c,k)=>{const d=chHx(c[2],c[3]);if(k<fill){if(was!=null&&k>=was){nw+=d;up=1}const age=(fill-k)/3,b=age<.67?0:age<1.67?1:age<3?2:age<5?3:4;B[b]+=d}else if(k===fill&&pg)pgd=d;else gh+=d});
+  const st=n.sug?'sug':n.open?'on':'lock',lab=n.sug?'Suggested':n.open?'Level '+n.lv+' · '+fill+(fill===1?' cell':' cells'):'Locked';
+  return`<g class="ch-mn hc" data-ch="node|${E(n.id)}" data-st="${st}" data-sug="${!!n.sug}" data-sel="${S.chN===n.id}" data-t="${E(n.t)}" data-s="${E(lab)}" data-x="${h.cx.toFixed(0)}" data-y="${h.cy.toFixed(0)}" role="button" tabindex="0" aria-label="${E(n.t)}, ${E(lab)}"${first?` style="--d:${(Math.hypot(h.cx,h.cy)*1.6).toFixed(0)}ms"`:''}>${gh?`<path class="gh" d="${gh}"/>`:''}${pgd?`<path class="pg" d="${pgd}" style="--f:${(n.f*3%1).toFixed(2)}"/>`:''}${B.map((d,b)=>d?`<path class="s${b+1}" d="${d}"/>`:'').join('')}${nw?`<path class="nw" d="${nw}"/>`:''}${n.sug?`<text class="pl" x="${h.c[0][2].toFixed(1)}" y="${(h.c[0][3]+5).toFixed(1)}">+</text>`:''}</g>`};
+ const tip=(t,s,x,y,c)=>{const w=Math.max(String(t).length*7.6,String(s).length*6.2)+26;return`<g class="hc-tip ${c||''}" transform="translate(${x} ${y})"><rect x="${(-w/2).toFixed(0)}" y="-52" width="${w.toFixed(0)}" height="44" rx="14"/><text y="-32">${E(t)}</text><text class="x" y="-17">${E(s)}</text></g>`};
+ const body=Object.values(T.N).map(sk).join(''),sel=T.N[S.chN]&&H.S[S.chN],cz=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]].map(([q,r])=>chHx(...chXY(q,r))).join('');
+ if(up||Object.keys(CHP).length===0)setTimeout(()=>{Object.keys(H.S).forEach(id=>CHP[id]=H.S[id].q.fill)},up?1600:0);
+ return`<div class="g ch-map"><svg class="hcs${first?' in':''}${CHC.k>=1.7?' zin':''}" viewBox="${chVB().map(v=>v.toFixed(1)).join(' ')}" role="group" aria-label="Your skill map. Drag to move, scroll or pinch to zoom."><defs><linearGradient id="hcg" gradientUnits="userSpaceOnUse" x1="${-H.ext*.62}" y1="${-H.ext*.5}" x2="${H.ext*.62}" y2="${H.ext*.5}"><stop offset="0" stop-color="var(--g1)"/><stop offset=".38" stop-color="var(--g2)"/><stop offset=".7" stop-color="var(--g3)"/><stop offset="1" stop-color="var(--g4)"/></linearGradient><radialGradient id="hcb"><stop offset="0" stop-color="var(--g2)" stop-opacity=".2"/><stop offset=".55" stop-color="var(--g3)" stop-opacity=".08"/><stop offset="1" stop-color="var(--g3)" stop-opacity="0"/></radialGradient><pattern id="hcpt" patternUnits="userSpaceOnUse" width="${3*HR}" height="${HH.toFixed(3)}"><path class="hc-lt" d="${[[0,0],[3*HR,0],[0,HH],[3*HR,HH],[1.5*HR,HH/2]].map(c=>chHx(c[0],c[1])).join('')}"/></pattern><radialGradient id="hcmg"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="hcm" maskUnits="userSpaceOnUse" x="${-H.ext*2}" y="${-H.ext*2}" width="${H.ext*4}" height="${H.ext*4}"><circle r="${(H.ext*1.9).toFixed(0)}" fill="url(#hcmg)"/></mask></defs><rect class="hc-bg" x="${-H.ext*2}" y="${-H.ext*2}" width="${H.ext*4}" height="${H.ext*4}" fill="url(#hcpt)" mask="url(#hcm)"/>
+ <circle class="hc-bg" r="${(H.ext*1.12).toFixed(0)}" fill="url(#hcb)"/>${H.A.map(a=>`<circle class="hc-bg" cx="${(a.x*.55).toFixed(0)}" cy="${(a.y*.55).toFixed(0)}" r="${(H.ext*.42).toFixed(0)}" fill="url(#hcb)"/>`).join('')}
+ ${body}<path class="hc-you" d="${cz}"/><text class="hc-lv" y="8">${L}</text>
+ ${H.A.map(a=>`<g class="hc-a" transform="translate(${a.x.toFixed(0)} ${a.y.toFixed(0)})"><text>${E(a.t)}</text><text class="x" y="16">${a.on} of ${a.all} growing</text></g>`).join('')}
+ ${sel?tip(T.N[S.chN].t,T.N[S.chN].sug?'Suggested':T.N[S.chN].open?'Level '+T.N[S.chN].lv+' · '+sel.q.fill+' cells':'Locked',sel.cx.toFixed(0),(sel.cy-10).toFixed(0),'on'):''}<g class="hc-tip hov" style="display:none"><rect y="-52" height="44" rx="14"/><text y="-32"></text><text class="x" y="-17"></text></g>
+ </svg><div class="ch-mk"><span class="k mut">${H.cells} cells filled</span><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i><i class="s5"></i></div><div class="ch-mz"><button class="x" data-ch="zoom|1.3" aria-label="Zoom in">+</button><button class="x" data-ch="zoom|0.77" aria-label="Zoom out">−</button><button class="x" data-ch="zoom|0" aria-label="Whole map">◎</button></div></div>`};
+document.addEventListener('pointerover',e=>{const g=e.target.closest?.('.ch-mn.hc'),t=document.querySelector('.hc-tip.hov');if(!t)return;if(!g||e.pointerType==='touch'){if(!g)t.style.display='none';return}const w=Math.max(g.dataset.t.length*7.6,g.dataset.s.length*6.2)+26,r=t.querySelector('rect'),tx=t.querySelectorAll('text');r.setAttribute('x',-w/2);r.setAttribute('width',w);tx[0].textContent=g.dataset.t;tx[1].textContent=g.dataset.s;t.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y-10})`);t.style.display=''});
 async function chGrow(){S.chBusy='grow';draw();const T=chTree(),have=Object.values(T.N).map(n=>n.t).concat(Object.values(D.skills).filter(s=>s&&s.state==='no').map(s=>s.title));
  const v=await chAI(`You are this person's coach, growing their personal skill tree in a game-like app. Suggest four new skills worth training next: small, concrete, trainable in a few minutes a day, a mix of mind, body, practical and life skills, nothing about networking or contacting people, loosely linked to what they do but not narrowly. Not career or technical skills. Their tree now (skill: level): ${Object.values(T.N).map(n=>n.t+': '+n.lv).join('; ')}. ${chFacts()}\nAlready there or refused: ${have.join('; ')}\nJSON only: {"skills":[{"title":"two to four words","why":"the tiny daily practice, under 12 words"}]}`,'Growing your tree');
  let n=0;(Array.isArray(v&&v.skills)?v.skills:[]).slice(0,4).forEach(s=>{if(s&&s.title&&!have.some(t=>t.toLowerCase()===String(s.title).toLowerCase())){const id=chSkAdd('skill',String(s.title).slice(0,40),'',s.why,'want');D.skills[id].src='ai';put('skills/'+id,D.skills[id]);n++}});S.chBusy='';say(n?n+' new skills on your map':'Nothing new this time');draw()}
@@ -2405,7 +2437,7 @@ async function chGrow(){S.chBusy='grow';draw();const T=chTree(),have=Object.valu
  document.addEventListener('wheel',e=>{const s=box(e);if(!s)return;e.preventDefault();const r=s.getBoundingClientRect(),vb=chVB(),mx=vb[0]+(e.clientX-r.left)/r.width*vb[2],my=vb[1]+(e.clientY-r.top)/r.height*vb[3],k=Math.max(.6,Math.min(4,CHC.k*(e.deltaY<0?1.12:.89))),f=CHC.k/k;CHC.x=mx+(CHC.x-mx)*f;CHC.y=my+(CHC.y-my)*f;CHC.k=k;chCam()},{passive:false});
  document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest?.('.ch-mn');if(g){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
  document.addEventListener('click',v=>{const b=v.target.closest?.('[data-ch^="zoom|"],[data-ch="grow"],[data-ch^="sno|"],[data-ch^="son|"]');if(!b)return;const[a,x]=b.dataset.ch.split('|');
-  if(a==='zoom'){if(+x)CHC.k=Math.max(.6,Math.min(4,CHC.k*+x));else{CHC.x=0;CHC.y=0;CHC.k=1}chCam()}
+  if(a==='zoom'){chTo(+x?CHC.x:0,+x?CHC.y:0,+x?Math.max(.6,Math.min(5,CHC.k*+x)):1)}
   else if(a==='grow')chGrow();
   else{const e=Object.entries(D.skills).find(([i,s])=>s&&s.kind==='skill'&&s.title===x);if(!e)return;const[id,s]=e;if(a==='sno')chPut('skills',id,{...s,state:'no'});else{const h=tkId();tkPut('habits',h,{title:String(s.title).slice(0,40),perWeek:7,days:[],tod:'night',icon:'spark',src:'skill',created:iso()});chPut('skills',id,{...s,state:'on',habit:h});say('Started. It is on your Now screen each night.')}S.chN='';draw()}});}
 
