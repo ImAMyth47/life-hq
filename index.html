@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://ojmmexmfacinnsomhloj.supabase.co wss://ojmmexmfacinnsomhloj.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Life HQ</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://ojmmexmfacinnsomhloj.supabase.co wss://ojmmexmfacinnsomhloj.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Life HQ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#f3f4f7"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Life HQ"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root[data-th=dark]{color-scheme:dark;--wa:.2;--k:255 255 255;--sh:0 0 0;--inv:#12131a;--bgc:#0b0c10;--gl:rgb(255 255 255/.04);--hi:rgb(255 255 255/.32);--gb:rgb(255 255 255/.15);--pop:rgb(24 26 33/.84);--or:#8e97ee;--ye:#6cc3d1;--bl:#7fb0e6;--li:#b3aee6;--t1:rgb(120 150 255/.09);--t2:rgb(170 150 255/.09);--t3:rgb(90 200 210/.08);--ink:#f1f3f8!important;--mut:#b6bcc9!important;--ln:rgb(255 255 255/.13)!important}
@@ -562,6 +562,16 @@ button:active{transform:scale(.96)}
 .pf-p{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:12px 0}.pf-p figure{margin:0;display:grid;gap:6px}.pf-p img{width:100%;border-radius:16px;display:block;border:1px solid var(--ln)}
 .pf-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px 18px;margin:12px 0}.pf-f dd{margin:2px 0 0;font-weight:500}.pf-w{display:block;opacity:.7;margin-top:2px}.pf-l{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}
 /*MODCSS*/
+</style><style>/* hosted build only: safe areas of an installed app, and the round Ask button on phones */
+html{-webkit-text-size-adjust:100%}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#shell{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+#hq-off{position:fixed;z-index:8;left:calc(16px + env(safe-area-inset-left,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));padding:8px 14px;border-radius:18px;background:rgb(var(--k)/.9);color:var(--inv);font-size:13px;line-height:1.35;pointer-events:none}
+@media(min-width:601px) and (max-width:1100px){#hq-off{bottom:84px}}
+@media(min-width:601px){:root #nav{bottom:max(14px,env(safe-area-inset-bottom,0px))}}
+@media(max-width:600px){:root #main{padding-bottom:88px}:root #main.pg-ideas,:root #main.pg-home{padding-bottom:0}
+ #askf{transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s}.hq-dn #askf{transform:translateY(24px) scale(.6);opacity:0;pointer-events:none}
+ #hq-off{bottom:calc(82px + env(safe-area-inset-bottom,0px));right:78px}
+ .at-p0{padding-right:72px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="lgm" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="54" xChannelSelector="R" yChannelSelector="G"/></filter></svg><canvas id="bg" aria-hidden="true"></canvas><div id="shell"><nav id="nav" aria-label="Areas"></nav><main id="main"><h1>Loading your Life HQ</h1></main></div>
 <div id="ask"><div id="rep" hidden role="status"></div><form><button type="button" class="x" data-do="ask" aria-label="Close">×</button><label for="q" hidden>Tell Claude what you did or ask for a change</label><input id="q" autocomplete="off" placeholder="Ask, or say what you did"><button class="btn">Send</button></form></div><button id="askf" data-do="ask" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l1.7 4.8L18.500 10.500l-4.800 1.700L12 17l-1.700-4.800L5.500 10.500l4.800-1.700zM18.500 16v4M16.500 18h4"/></svg></button><div id="setp" hidden></div>
@@ -581,12 +591,24 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
    Only the signed-in owner can read or write (row level security on public.docs). The publishable key is safe in a page by design. */
 (()=>{const URL_='https://ojmmexmfacinnsomhloj.supabase.co',KEY='sb_publishable_Yqm607ZB1F_lBBDFdY1Yhg_66xjetBZ';window.HQ_PHOTO_DB=1;window.HQ_HOSTED=1;
 const HASH=location.hash;
+/* the sign-in this device already has, so the app can open without a connection */
+const kept=()=>{try{const s=JSON.parse(localStorage.getItem('sb-'+new URL(URL_).hostname.split('.')[0]+'-auth-token'));return s&&s.user?s:null}catch{return null}};
+const wait=(ms,v)=>new Promise(r=>setTimeout(r,ms,v));
+/* own copy of what was last loaded, on this device only: read when there is no connection, wiped on sign-out */
+const idb=(m,f)=>new Promise((res,rej)=>{const o=indexedDB.open('life-hq',1);o.onupgradeneeded=()=>o.result.createObjectStore('cols');o.onerror=()=>rej(o.error);
+ o.onsuccess=()=>{const t=o.result.transaction('cols',m),q=f(t.objectStore('cols'));t.oncomplete=()=>{o.result.close();res(q.result)};t.onabort=t.onerror=()=>{o.result.close();rej(t.error)}}});
+const wipe=()=>idb('readwrite',s=>s.clear()).catch(()=>{});
+const due={},keep=c=>{if(stale.has(c)||due[c])return;due[c]=setTimeout(()=>{due[c]=0;if(uid&&cols[c]&&!stale.has(c))idb('readwrite',s=>s.put({uid,docs:cols[c]},c)).catch(e=>console.warn('keep',e))},1200)};
+const stale=new Set();
 const sb=window.supabase.createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let uid=null,ready;const cols={},subs={};
 const css='position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#f4f5f7;color:#16171b;font:16px/1.5 system-ui,sans-serif';
 const el=(t,a={},h='')=>{const e=document.createElement(t);Object.assign(e,a);if(h)e.textContent=h;return e};
 const gate=()=>new Promise(res=>{const go=async s=>{if(s&&s.user){uid=s.user.id;document.getElementById('hq-gate')?.remove();res()}};
- sb.auth.getSession().then(({data})=>{if(data&&data.session)return go(data.session);
+ const had=kept();
+ Promise.race([sb.auth.getSession().catch(()=>({})),wait(!had?6e4:navigator.onLine?1500:200,{})]).then(({data})=>{if(uid)return;if(data&&data.session)return go(data.session);
+  if(had&&kept())return go(had);/* the library drops a sign-in that is no longer valid; one that is still here only lacked a connection */
+  wipe();
   const draw=()=>{if(document.getElementById('hq-gate'))return;const w=el('div',{id:'hq-gate'});w.style.cssText=css;const f=el('form');f.style.cssText='display:grid;gap:12px;width:min(340px,86vw)';
    const h=el('h1',{},'Life HQ');h.style.cssText='font-weight:500;font-size:34px;margin:0';const m=el('p',{},/error_description=/.test(HASH)?'That link has expired or was already used. Send a new one.':'Sign in with your email. No password.');m.style.margin='0';
    const st='padding:12px 14px;border-radius:14px;border:1px solid #d5d7de;font:inherit;background:#fff';
@@ -601,12 +623,23 @@ const gate=()=>new Promise(res=>{const go=async s=>{if(s&&s.user){uid=s.user.id;
     else{const v=cd.value.trim();let a={email:em.value.trim(),token:v,type:'email'};try{const q=new URL(v).searchParams,t=q.get('token_hash')||q.get('token');if(t)a={token_hash:t,type:q.get('type')||'email'}}catch{}
      const{error}=await sb.auth.verifyOtp(a);b.disabled=false;if(error)m.textContent='That did not work. Links work once, so send a new one if you already opened it.'}})};
   document.body?draw():document.addEventListener('DOMContentLoaded',draw)});
- sb.auth.onAuthStateChange((e,s)=>{if(s)go(s)})});
+ sb.auth.onAuthStateChange((e,s)=>{if(s)go(s);else if(e==='SIGNED_OUT'&&uid){uid=null;wipe().then(()=>location.reload())}})});
 const snap=c=>({docs:Object.entries(cols[c]||{}).map(([id,d])=>({id,data:()=>d}))});
 const fire=c=>(subs[c]||[]).forEach(f=>{try{f(snap(c))}catch(e){console.error(e)}});
-const load=async c=>{const m={};for(let from=0;;from+=1000){const{data,error}=await sb.from('docs').select('id,data').eq('col',c).order('id').range(from,from+999);if(error)throw error;data.forEach(r=>m[r.id]=r.data||{});if(data.length<1000)break}cols[c]=m};
+const load=async c=>{const m={};for(let from=0;;from+=1000){const{data,error}=await sb.from('docs').select('id,data').eq('col',c).order('id').range(from,from+999);if(error)throw error;data.forEach(r=>m[r.id]=r.data||{});if(data.length<1000)break}cols[c]=m;if(stale.delete(c))note();keep(c)};
+/* no connection: show the device's own copy, read only, until the real one loads. Saving over an old copy could undo a change made on another device. */
+let bar;const note=()=>{if(!stale.size){bar?.remove();bar=null;return}if(bar)return;bar=el('div',{id:'hq-off'},'Offline. You can look, but changes won\u2019t save.');bar.setAttribute('role','status');document.body.append(bar);again()};
+const first=async c=>{let e0;const net=load(c).then(()=>1,e=>{e0=e;return 0});
+ if(await Promise.race([net,wait(navigator.onLine?7000:200,0)]))return;
+ const old=await idb('readonly',s=>s.get(c)).catch(()=>null);
+ if(cols[c]&&!stale.has(c))return;
+ if(!old||old.uid!==uid){if(await net)return;throw e0}
+ cols[c]=old.docs;stale.add(c);note();net.then(ok=>ok&&fire(c))};
+let trying=0;const again=async()=>{if(trying)return;trying=1;while(stale.size){await Promise.race([wait(15e3),new Promise(r=>addEventListener('online',r,{once:true}))]);if(!navigator.onLine||document.hidden)continue;
+  for(const c of [...stale])try{await load(c);fire(c)}catch{break}}trying=0};
+const may=c=>{if(stale.has(c)||!navigator.onLine)throw new Error('offline')};
 const live=()=>{sb.channel('docs').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const r=p.new&&p.new.col?p.new:p.old;if(!r||!r.col||!cols[r.col])return;
-  if(p.eventType==='DELETE')delete cols[r.col][r.id];else{if(JSON.stringify(cols[r.col][r.id])===JSON.stringify(r.data))return;cols[r.col][r.id]=r.data||{}}fire(r.col)}).subscribe()};
+  if(p.eventType==='DELETE')delete cols[r.col][r.id];else{if(JSON.stringify(cols[r.col][r.id])===JSON.stringify(r.data))return;cols[r.col][r.id]=r.data||{}}keep(r.col);fire(r.col)}).subscribe()};
 /* a phone sleeps and misses live updates: read again when the app comes back */
 let away=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){away=Date.now();return}if(!uid||!away||Date.now()-away<3e4)return;away=0;
  for(const c of Object.keys(cols)){const was=JSON.stringify(cols[c]);try{await load(c)}catch(e){console.error(e);continue}if(JSON.stringify(cols[c])!==was)fire(c)}});
@@ -615,13 +648,13 @@ let asked=0;const nudge=async()=>{if(!uid||document.hidden||Date.now()-asked<3e5
  await fetch(URL_+'/functions/v1/hevy-sync',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+t},body:JSON.stringify({tz:Intl.DateTimeFormat().resolvedOptions().timeZone})})}catch(e){console.warn('hevy-sync',e)}};
 document.addEventListener('visibilitychange',nudge);
 const split=p=>{const i=String(p).indexOf('/');return[p.slice(0,i),p.slice(i+1)]};
-const db={collection:c=>{const q={limit:()=>q,orderBy:()=>q,where:()=>q,onSnapshot:(f,err)=>{(subs[c]=subs[c]||[]).push(f);(cols[c]?Promise.resolve():load(c)).then(()=>f(snap(c)),e=>{console.error(e);err&&err(e)});return()=>{subs[c]=(subs[c]||[]).filter(x=>x!==f)}},
+const db={collection:c=>{const q={limit:()=>q,orderBy:()=>q,where:()=>q,onSnapshot:(f,err)=>{(subs[c]=subs[c]||[]).push(f);(cols[c]?Promise.resolve():first(c)).then(()=>f(snap(c)),e=>{console.error(e);err&&err(e)});return()=>{subs[c]=(subs[c]||[]).filter(x=>x!==f)}},
    get:async()=>{await load(c);return snap(c)}};return q},
- doc:p=>{const[c,id]=split(p),loc=o=>{if(cols[c]){if(o===null)delete cols[c][id];else cols[c][id]=o}};return{
-  set:async o=>{const d=JSON.parse(JSON.stringify(o));loc(d);const{error}=await sb.from('docs').upsert({owner:uid,col:c,id,data:d},{onConflict:'owner,col,id'});if(error)throw error},
-  update:async o=>{loc({...(cols[c]&&cols[c][id]||{}),...o});const{error}=await sb.rpc('doc_merge',{p_col:c,p_id:id,p_patch:o});if(error)throw error},
+ doc:p=>{const[c,id]=split(p),loc=o=>{if(cols[c]){if(o===null)delete cols[c][id];else cols[c][id]=o;keep(c)}};return{
+  set:async o=>{may(c);const d=JSON.parse(JSON.stringify(o));loc(d);const{error}=await sb.from('docs').upsert({owner:uid,col:c,id,data:d},{onConflict:'owner,col,id'});if(error)throw error},
+  update:async o=>{may(c);loc({...(cols[c]&&cols[c][id]||{}),...o});const{error}=await sb.rpc('doc_merge',{p_col:c,p_id:id,p_patch:o});if(error)throw error},
   get:async()=>{const{data,error}=await sb.from('docs').select('data').eq('col',c).eq('id',id).maybeSingle();if(error)throw error;return{exists:!!data,id,data:()=>data?data.data:undefined}},
-  delete:async()=>{loc(null);const{error}=await sb.from('docs').delete().eq('col',c).eq('id',id);if(error)throw error}}}};
+  delete:async()=>{may(c);loc(null);const{error}=await sb.from('docs').delete().eq('col',c).eq('id',id);if(error)throw error}}}};
 /* one-off move of the data: open the page at #import and pick the file. It is written as the signed-in owner, under the same row rules as everything else.
    Records already here are kept, except the two the app works out for itself. */
 const mover=async()=>{if(location.hash!=='#import'||document.getElementById('hq-move'))return;ready=ready||gate().then(()=>{live();nudge()});await ready;if(document.getElementById('hq-move'))return;
@@ -637,7 +670,20 @@ const mover=async()=>{if(location.hash!=='#import'||document.getElementById('hq-
    m.textContent='Done. '+R.length+' records moved'+(v.rows.length>R.length?', '+(v.rows.length-R.length)+' were already here':'')+'.'}
   catch(e){console.error(e);m.textContent=e.message==='file'||e instanceof SyntaxError?'That is not the right file.':'It stopped after '+done+' records. Pick the file again to carry on.';i.value='';i.disabled=false}b.disabled=false}};
 addEventListener('hashchange',mover);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mover):mover();
-window.hqSignOut=()=>sb.auth.signOut().then(()=>location.reload());
+window.hqSignOut=()=>sb.auth.signOut().then(wipe).then(()=>location.reload());
+/* ---------- installed app: service worker, new versions, window colour, phone details ---------- */
+const D=document.documentElement,tint=()=>{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=D.dataset.th==='dark'?'#0b0c10':'#f3f4f7'};
+tint();new MutationObserver(tint).observe(D,{attributes:true,attributeFilter:['data-th']});
+if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('sw',e));
+/* iPhone and iPad zoom in on small text boxes; this stops that and still allows pinch zoom */
+if(/iPhone|iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){const v=document.querySelector('meta[name=viewport]');if(v)v.content+=',maximum-scale=1'}
+/* phone: the round Ask button steps aside while scrolling down and comes back on the way up or at the end */
+let y0=0;document.addEventListener('scroll',e=>{const m=e.target;if(!m||m.id!=='main')return;const y=m.scrollTop,d=y-y0;if(Math.abs(d)<6)return;y0=y;D.classList.toggle('hq-dn',d>0&&y>40&&y+m.clientHeight<m.scrollHeight-24)},{capture:true,passive:true});
+addEventListener('hashchange',()=>{D.classList.remove('hq-dn');y0=0});
+/* an app window can stay open for days: when it comes back after a while, load a newer version if there is one and nothing is being typed or timed */
+let tag=null,left=0;const ver=()=>fetch('./',{method:'HEAD',cache:'no-store'}).then(r=>r.ok?r.headers.get('etag'):null).catch(()=>null);setTimeout(async()=>{tag=await ver()},8000);
+document.addEventListener('visibilitychange',async()=>{if(document.hidden){left=Date.now();return}if(!tag||!left||Date.now()-left<6e5)return;const t=await ver();if(!t||t===tag)return;
+ const busy=[...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea')].some(i=>i.value!==i.defaultValue)||document.getElementById('hq-move')||document.getElementById('hq-gate');if(!busy)location.reload()});
 window.claude={use:async n=>{ready=ready||gate().then(()=>{live();nudge()});await ready;return n==='db'?db:null}};})();
 </script>
 <script>
