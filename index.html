@@ -491,7 +491,7 @@ body #ask form:focus-within{outline:1.5px solid color-mix(in srgb,var(--or) 70%,
 .ch-lvc{position:fixed;z-index:2;right:22px;bottom:22px;width:104px;height:104px;border-radius:50%;padding:0;display:grid;place-items:center;align-content:center;text-align:center}
 .ch-lvc svg{position:absolute;inset:7px}.ch-lvc .a{stroke:url(#hcg);stroke:var(--g3,#5b5bf0);transition:stroke-dashoffset 1.2s cubic-bezier(.2,.9,.3,1)}.ch-lvc b{font-size:1.9em;font-weight:500;line-height:1}.ch-lvc .k{font-size:9px}
 .ch-lvc{--g3:#5b5bf0}:root[data-th=dark] .ch-lvc{--g3:#8a87ff}
-.ch-open .ch-mz{position:fixed;right:58px;bottom:140px;z-index:2}.ch-open .ch-mk{position:fixed;left:calc(var(--nw,0px) + 22px);bottom:86px;z-index:1}
+.ch-open .ch-mz{position:fixed;right:58px;bottom:140px;z-index:2}.ch-open .ch-mk{position:fixed;left:22px;bottom:22px;z-index:1}
 @media(max-width:720px){.ch-open .ch-add{top:auto;bottom:150px;left:10px;right:auto;width:calc(100vw - 130px);display:none}.ch-open .ch-np{left:10px;right:10px;top:auto;bottom:92px;width:auto;max-height:42vh}@keyframes chnp{from{opacity:0;transform:translateY(24px)}}
  .ch-lvc{right:auto;left:12px;bottom:92px;width:76px;height:76px}.ch-lvc b{font-size:1.4em}.ch-lvc .k{display:none}.ch-open .ch-mz{right:14px;bottom:160px}.ch-open .ch-mk{display:none}}
 .hc-you{cursor:pointer;transition:filter .3s}.hc-you:hover{filter:brightness(1.12) drop-shadow(0 4px 14px color-mix(in srgb,var(--g3) 60%,transparent))}
@@ -499,8 +499,13 @@ body #ask form:focus-within{outline:1.5px solid color-mix(in srgb,var(--or) 70%,
 @keyframes hcu{0%{transform:scale(.3);opacity:0;filter:brightness(2.2) drop-shadow(0 0 18px var(--g2))}55%{transform:scale(1.35);opacity:1}100%{transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){.hc[data-un=true]{animation:none}}
 .bf{display:grid;gap:9px;margin:12px 0;padding:16px 18px}.bf p{margin:0}.bf .ch-su .btn{flex:none}
-.ch-open .bf-sk{position:fixed;z-index:2;left:calc(var(--nw,0px) + 22px);top:170px;width:min(330px,calc(100vw - 32px));max-height:46vh;overflow:auto;margin:0}
-@media(max-width:720px){.ch-open .bf-sk{left:10px;right:10px;top:auto;bottom:178px;width:auto;max-height:34vh}}
+.ch-open .bf-sk{position:fixed;z-index:2;left:22px;top:176px;width:min(300px,calc(100vw - 32px));max-height:46vh;overflow:auto;margin:0;animation:bfin .45s cubic-bezier(.2,1.2,.3,1) both;transform-origin:0 0}
+@keyframes bfin{from{opacity:0;transform:scale(.6)}}
+.bf-pill{all:unset;box-sizing:border-box;cursor:pointer;position:fixed;z-index:2;left:22px;top:176px;display:flex;gap:8px;align-items:center;padding:9px 14px 9px 12px;border-radius:999px;font-size:.92em;background:var(--gl);-webkit-backdrop-filter:var(--bf);backdrop-filter:var(--bf);border:1px solid var(--gb);box-shadow:var(--gs);transition:transform .35s cubic-bezier(.2,1.3,.3,1)}.bf-pill:hover{transform:scale(1.04)}.bf-pill:focus-visible{outline:2px solid var(--or)}.bf-pill i{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px color-mix(in srgb,var(--or) 22%,transparent)}
+@media(max-width:720px){.ch-open .bf-sk{left:10px;right:10px;top:auto;bottom:178px;width:auto;max-height:34vh;transform-origin:0 100%}.bf-pill{left:10px;top:auto;bottom:178px}}
+@media(max-width:900px){.ch-open .ch-np{left:10px;right:10px;top:auto;bottom:92px;width:auto;max-height:42vh}.ch-open .ch-np.in{animation-name:chnpu}}@keyframes chnpu{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:1250px){.ch-open .ch-mk{bottom:92px}}
+@media(min-width:721px) and (max-width:900px){.ch-open .ch-np{left:auto;width:min(520px,calc(100vw - 20px));right:10px}}
 
 .gw{display:grid;gap:14px;margin-top:20px;align-items:start}
 .gw.has{grid-template-columns:minmax(0,1.25fr) minmax(300px,.9fr)}
@@ -1432,7 +1437,7 @@ const TG={perWeek:[3,1,7,1],stepGoal:[8000,2000,30000,500],sleepGoal:[8,5,10,.5]
 /* plain numbers for a date range, both ends included. null means no data. (used by reports) */
 function hlStats(from,to){const L=days().filter(x=>x.d>=from&&x.d<=to),g=f=>L.map(x=>num(x[f])),kg=g('kg').filter(x=>x!==null),W=wos().filter(w=>w.day>=from&&w.day<=to),r=(v,p=1)=>v===null?null:Math.round(v*10**p)/10**p;
  return{days:L.filter(x=>['kg','steps','sleepH','restHr','kcal','proteinG'].some(f=>num(x[f])!==null)).length,kgAvg:r(avg(kg)),kgFirst:kg.length?kg[0]:null,kgLast:kg.length?kg[kg.length-1]:null,kgChange:kg.length>1?r(kg[kg.length-1]-kg[0]):null,
- stepsAvg:r(avg(g('steps')),0),stepDays:g('steps').filter(x=>x!==null).length,stepGoal:num(prof().stepGoal),sleepAvg:r(avg(g('sleepH'))),restHrAvg:r(avg(g('restHr')),0),kcalAvg:r(avg(g('kcal')),0),proteinAvg:r(avg(g('proteinG')),0),
+ stepsAvg:r(avg(L.filter(x=>x.d<iso()).map(x=>num(x.steps))),0),stepDays:g('steps').filter(x=>x!==null).length,stepGoal:num(prof().stepGoal),sleepAvg:r(avg(g('sleepH'))),restHrAvg:r(avg(g('restHr')),0),kcalAvg:r(avg(g('kcal')),0),proteinAvg:r(avg(g('proteinG')),0),
  workouts:W.length,mins:W.reduce((a,w)=>a+(num(w.mins)||0),0),volume:Math.round(W.reduce((a,w)=>a+vol(w),0))}}
 window.hlStats=hlStats;
 
@@ -1466,7 +1471,7 @@ async function savePic(d,pose,pc,kg){const id=d+'-'+pose,old=D.photos[id],o={day
  if(old&&old.aid&&old.aid!==o.aid&&AS){try{await AS.delete(old.aid)}catch{}}return true}
 
 /* ---------- hero: this week ---------- */
-const week=()=>{const t=iso(),m0=mon(t),W=wos().filter(w=>w.day>=m0&&w.day<=t);return{n:new Set(W.map(w=>w.day)).size,st:avg(ser('steps',7)),sl:avg(ser('sleepH',7))}};
+const week=()=>{const t=iso(),m0=mon(t),W=wos().filter(w=>w.day>=m0&&w.day<=t);return{n:new Set(W.map(w=>w.day)).size,st:avg(ser('steps',7,add(iso(),-1))),sl:avg(ser('sleepH',7))}};
 const lastKg=()=>{const L=days().filter(x=>num(x.kg)!==null);return L.length?{kg:num(L[L.length-1].kg),first:num(L[0].kg),n:L.length,d:L[L.length-1].d}:null};
 const ring=(r,p,col,has)=>{const c=2*Math.PI*r;return`<circle r="${r}" fill="none" stroke="currentColor" stroke-opacity="${has?.1:.22}" stroke-width="${has?10:1.5}" ${has?'':'stroke-dasharray="2 6"'}/>${has&&p>0?`<circle r="${r}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*Math.min(1,p)).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90)"/>`:''}`};
 const hero=()=>{const Z=week(),pw=tg('perWeek'),sg=tg('stepGoal'),zg=tg('sleepGoal'),K=lastKg(),b=K?bmiOf(K.kg,num(prof().heightCm)):null,r=104,c=2*Math.PI*r,sl=c/pw;
@@ -1542,7 +1547,7 @@ const gauge=(p,col,has)=>{const r=40,c=2*Math.PI*r,a=c*2/3;return`<svg viewBox="
 const mini=(v,col,goal)=>{const mx=Math.max(goal||0,...v.map(x=>x||0));return mx?`<div class="hl-mb" aria-hidden="true">${v.map(x=>`<i style="height:${x?Math.max(8,x/mx*100):4}%;opacity:${x?1:.2};background:${col}"></i>`).join('')}</div>`:''};
 const sig=(f,l,col,fmt,goal,unit)=>{const v=ser(f,14),i=v.map(x=>x!==null).lastIndexOf(true),x=i<0?null:v[i],has=x!==null,q=v.filter(z=>z!==null),lo=Math.min(...q),hi=Math.max(...q);
  return`<section class="g hl-sg"><div class="hl-ga">${gauge(!has?0:goal?x/goal:hi>lo? .15+.7*(x-lo)/(hi-lo):.5,col,has)}<span class="hl-gv">${has?fmt(x):'–'}${has&&unit?`<small>${unit}</small>`:''}</span></div><span class="k">${l}</span><span class="sm mut">${has?(i===13?'Today':i===12?'Yesterday':E(fd(dkey(13-i)))):'Not connected yet'}</span>${has?mini(v,col,goal):''}</section>`};
-const signals=()=>`<div class="hl-sgs">${sig('steps','Steps','var(--ye)',nf,tg('stepGoal'),'')}${sig('sleepH','Sleep','var(--bl)',kgt,tg('sleepGoal'),'h')}${sig('restHr','Resting heart','var(--li)',nf,0,'')}</div>`;
+const signals=()=>`<div class="hl-sgs">${sig('steps','Steps','var(--ye)',nf,tg('stepGoal'),'')}${sig('sleepH','Sleep','var(--bl)',kgt,tg('sleepGoal'),'h')}${sig('restHr','Resting heart','var(--li)',nf,0,'')}${[['recovery','Recovery','var(--ye)',''],['sleepScore','Sleep score','var(--bl)',''],['hrv','Heart rate variability','var(--li)','ms']].filter(x=>ser(x[0],14).some(v=>v!==null)).map(x=>sig(x[0],x[1],x[2],nf,0,x[3])).join('')}</div>`;
 
 /* ---------- add by hand (folded) ---------- */
 const KINDS=[['strength','Strength'],['run','Run'],['sport','Sport'],['other','Other']];
@@ -2520,7 +2525,7 @@ const chVTree=()=>{const{B,N,tot}=chTree(),L=chLv(tot/4),f=chLf(tot/4),sel=N[S.c
  const C=2*Math.PI*19;
  return`<form class="g ch-f ch-add" data-chf="skill"><input name="t" maxlength="80" placeholder="Add a skill" aria-label="A skill"><button class="btn">Add</button>${sample?`<button type="button" class="btn q" data-ch="study">${S.chBusy==='study'?'Studying':'Study me'}</button>`:''}</form>
  ${chMap({B,N},tot,L)}
- ${sel?chPanel(sel,N,tr):S.chN==='you'?chYou(N):bfCard('skills','bf-sk')}
+ ${sel?chPanel(sel,N,tr):S.chN==='you'?chYou(N):(bfGet('skills')?(S.bfOpen?bfCard('skills','bf-sk').replace('<p class="k mut">From your coach</p>','<div class="row sp"><p class="k mut">From your coach</p><button class="x" data-bfo="0" aria-label="Fold away">×</button></div>'):'<button class="g bf-pill" data-bfo="1"><i aria-hidden="true"></i>Coach note</button>'):'')}
  <div class="g ch-lvc" title="${Math.round(f*100)}% of the way to level ${L+1}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="3"/><circle class="a" cx="22" cy="22" r="19" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-f)).toFixed(1)}" transform="rotate(-90 22 22)"/></svg><b>${L}</b><span class="k mut">${Math.round(f*100)}% to ${L+1}</span></div>`};
 const CHMN={focus:'Holding your attention on one thing. It is the base everything else in Mind is built on.',long:'Staying with hard work past the point where it gets uncomfortable.',flow:'Ninety minutes where the work carries you. Rare, and worth protecting.',early:'Using your clearest hours for thinking, before the day gets loud.',read:'Reading a little every night. The habit matters more than the speed.',books:'Books finished, not started. Each one leaves an idea that stays.',reflect:'Writing down what happened and what you made of it.',know:'Seeing your own patterns: what lifts you, what stalls you.',lift:'Getting stronger session by session.',split:'A full training week, every part of the body covered.',years:'Not dropping off. Weeks in a row where you kept showing up.',sport:'Playing. Speed, reactions and fun that the gym does not give.',fuel:'Feeding the work: protein and creatine, every day.',rest:'Sleep that lets the training count.',track:'Checking in on your body weekly, so progress is seen, not guessed.',plan:'Finishing what you said you would.',thru:'Doing it again the next day, and the next.',rocks:'Doing the important thing before the easy things.',disc:'Small daily actions kept up.',care:'Looking after yourself daily.',ahead:'Deciding tomorrow before tomorrow arrives.',speak:'Saying one clear thing under pressure.',maths:'Fast, rough numbers in your head.'};
 const chKey=id=>'sx-'+String(id).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,60);
@@ -2551,7 +2556,8 @@ setTimeout(chLevels,9000);setInterval(chLevels,30000);
 /* ---------- skill map: the tree as one free-form map, drag to move, wheel or pinch to zoom ---------- */
 const CHC={x:0,y:0,k:0};let CHE=320,CHK='',CHL=null;const CHP={};
 const chPt=()=>innerWidth<600,chW0=()=>{const el=document.querySelector('.ch-map'),w=el?el.clientWidth:Math.min(innerWidth-32,1180),h=el?el.clientHeight:Math.min(innerHeight*.66,640),d=2*CHE+(w<600?70:120);return Math.max(d,d*w/h)};
-const chVB=()=>{const el=document.querySelector('.ch-map'),w=el?el.clientWidth:Math.min(innerWidth-32,1180),h=el?el.clientHeight:Math.min(innerHeight*.66,640);if(!CHC.k)CHC.k=1;const W=chW0()/CHC.k,H=W*h/w;return[CHC.x-W/2,CHC.y-H/2,W,H]};
+const chVB=()=>{const el=document.querySelector('.ch-map'),w=el?el.clientWidth:Math.min(innerWidth-32,1180),h=el?el.clientHeight:Math.min(innerHeight*.66,640);if(!CHC.k)CHC.k=1;const W=chW0()/CHC.k,H=W*h/w;return[CHC.x-W/2+(CHC.ox||0)*W/w,CHC.y-H/2+(CHC.oy||0)*H/h,W,H]};
+let chOn=0;const chOff=(tx,ty)=>{if(Math.abs((CHC.ox||0)-tx)<1&&Math.abs((CHC.oy||0)-ty)<1)return;const a={x:CHC.ox||0,y:CHC.oy||0},t0=performance.now(),id=++chOn,st=t=>{if(id!==chOn)return;const u=Math.min(1,Math.max(0,(t-t0)/480)),e=1-Math.pow(1-u,3);CHC.ox=a.x+(tx-a.x)*e;CHC.oy=a.y+(ty-a.y)*e;chCam();if(u<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
 const chCam=()=>{const s=document.querySelector('.ch-map svg');if(s){s.setAttribute('viewBox',chVB().map(v=>v.toFixed(1)).join(' '));s.classList.toggle('zin',CHC.k>=1.7)}};
 let chTw=0;const chTo=(x,y,k)=>{const a={...CHC},t0=performance.now(),id=++chTw,st=t=>{if(id!==chTw)return;const u=Math.min(1,(t-t0)/420),e=1-Math.pow(1-u,3);CHC.x=a.x+(x-a.x)*e;CHC.y=a.y+(y-a.y)*e;CHC.k=a.k+(k-a.k)*e;chCam();if(u<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
 /* honeycomb: every skill is a patch of cells; cells fill as it grows and new ground opens at the edge */
@@ -2569,7 +2575,7 @@ const chHex=T=>{const ids=Object.values(T.N),sig=T.B.map(b=>b[0]+':'+b[2].map(x=
  let ext=120;const out={S:{},A:[]};SKL.forEach(S=>{let cx=0,cy=0;S.c.forEach(c=>{cx+=c[2];cy+=c[3];ext=Math.max(ext,Math.hypot(c[2],c[3]))});const m=S.c.length||1;out.S[S.n.id]={c:S.c,q:S.q,cx:cx/m,cy:cy/m,i:S.i}});
  T.B.forEach(([b,bt,ns],i)=>{const[s,sh]=sec[i],a=s+sh/2-Math.PI/2;let R=0;SKL.forEach(S=>{if(S.i===i)S.c.forEach(c=>{R=Math.max(R,Math.hypot(c[2],c[3]))})});out.A.push({t:bt,x:Math.cos(a)*(R+34),y:Math.sin(a)*(R+34)+4,on:ns.filter(x=>T.N[x[0]].open&&!T.N[x[0]].sug&&T.N[x[0]].xp>0).length,all:ns.length})});
  out.ext=ext+52;out.cells=SKL.reduce((a,S)=>a+S.q.fill,0);CHE=out.ext;CHK=sig;CHL=out;return out};
-const chMap=(T,tot,L)=>{const H=chHex(T),first=!S.chHC;S.chHC=1;S.chNew=S.chNp!==S.chN;S.chNp=S.chN;if(first)S.chIn=Date.now();if(Date.now()-(S.chIn||0)<1500)queueMicrotask(()=>{const e=document.querySelector('.ch-map svg');if(e&&!e.classList.contains('in')){e.style.setProperty('--el',(Date.now()-S.chIn)+'ms');e.classList.add('in')}});let up=0;
+const chMap=(T,tot,L)=>{const H=chHex(T),first=!S.chHC;S.chHC=1;S.chNew=S.chNp!==S.chN;S.chNp=S.chN;{const pan=!!S.chN,w=innerWidth,h=innerHeight;queueMicrotask(()=>chOff(pan&&w>900?(Math.min(380,w-32)+22)/2:0,pan&&w<=900?h*.19:0))}if(first)S.chIn=Date.now();if(Date.now()-(S.chIn||0)<1500)queueMicrotask(()=>{const e=document.querySelector('.ch-map svg');if(e&&!e.classList.contains('in')){e.style.setProperty('--el',(Date.now()-S.chIn)+'ms');e.classList.add('in')}});let up=0;
  const sk=(n,ix)=>{const h=H.S[n.id];if(!h||!h.c.length)return'';const{fill,pg}=h.q,B=['','','','',''],was=CHP[n.id];let nw='',pgd='',gh='';
   h.c.forEach((c,k)=>{const d=chHx(c[2],c[3]);if(k<fill){if(was!=null&&k>=was){nw+=d;up=1}const age=(fill-k)/3,b=age<.67?0:age<1.67?1:age<3?2:age<5?3:4;B[b]+=d}else if(k===fill&&pg)pgd=d;else gh+=d});
   const st=!n.open?'lock':n.sug?'sug':'on',lab=!n.open?'Locked':n.sug?'Suggested':n.open?'Level '+n.lv+' · '+fill+(fill===1?' cell':' cells'):'Locked';
@@ -2635,6 +2641,8 @@ document.addEventListener('click',v=>{const el=v.target.closest?.('[data-bf]');i
  draw()});
 setTimeout(()=>{const wrap=(pg,kind,at)=>{const f=V[pg];if(typeof f!=='function')return;V[pg]=()=>{const h=f(),c=bfCard(kind);if(!c)return h;const i=at(h);return i<0?h:h.slice(0,i)+c+h.slice(i)}};
  wrap('today','plan',h=>{const i=h.indexOf('<p class="nw-pl"');if(i>=0)return i;const j=h.indexOf('</h1>');return j<0?-1:j+5});wrap('reports','report',h=>{const j=h.indexOf('</h1>');return j<0?-1:j+5})},0);
+
+document.addEventListener('click',v=>{const b=v.target.closest?.('[data-bfo]');if(!b)return;S.bfOpen=b.dataset.bfo==='1';draw()});
 
 /* ---------- Growth pathways: pick one and a side panel opens; explore any direction and build your own ----------
    live/gp-<id> {kind:'gpath',title,line,stages:[{t,steps:[{t,hours,done,task}]}],src:'you'|'ai',state:'on'|'off'}   own pathways
