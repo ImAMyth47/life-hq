@@ -526,6 +526,10 @@ const live=()=>{sb.channel('docs').on('postgres_changes',{event:'*',schema:'publ
 /* a phone sleeps and misses live updates: read again when the app comes back */
 let away=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){away=Date.now();return}if(!uid||!away||Date.now()-away<3e4)return;away=0;
  for(const c of Object.keys(cols)){const was=JSON.stringify(cols[c]);try{await load(c)}catch(e){console.error(e);continue}if(JSON.stringify(cols[c])!==was)fire(c)}});
+/* Hevy: the database fetches workouts every 15 minutes by itself (hevy-sync); opening the app, or coming back to it, asks for them right away */
+let asked=0;const nudge=async()=>{if(!uid||document.hidden||Date.now()-asked<3e5)return;asked=Date.now();try{const{data}=await sb.auth.getSession(),t=data&&data.session&&data.session.access_token;if(!t)return;
+ await fetch(URL_+'/functions/v1/hevy-sync',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+t},body:JSON.stringify({tz:Intl.DateTimeFormat().resolvedOptions().timeZone})})}catch(e){console.warn('hevy-sync',e)}};
+document.addEventListener('visibilitychange',nudge);
 const split=p=>{const i=String(p).indexOf('/');return[p.slice(0,i),p.slice(i+1)]};
 const db={collection:c=>{const q={limit:()=>q,orderBy:()=>q,where:()=>q,onSnapshot:(f,err)=>{(subs[c]=subs[c]||[]).push(f);(cols[c]?Promise.resolve():load(c)).then(()=>f(snap(c)),e=>{console.error(e);err&&err(e)});return()=>{subs[c]=(subs[c]||[]).filter(x=>x!==f)}},
    get:async()=>{await load(c);return snap(c)}};return q},
@@ -536,7 +540,7 @@ const db={collection:c=>{const q={limit:()=>q,orderBy:()=>q,where:()=>q,onSnapsh
   delete:async()=>{loc(null);const{error}=await sb.from('docs').delete().eq('col',c).eq('id',id);if(error)throw error}}}};
 /* one-off move of the data: open the page at #import and pick the file. It is written as the signed-in owner, under the same row rules as everything else.
    Records already here are kept, except the two the app works out for itself. */
-const mover=async()=>{if(location.hash!=='#import'||document.getElementById('hq-move'))return;ready=ready||gate().then(live);await ready;if(document.getElementById('hq-move'))return;
+const mover=async()=>{if(location.hash!=='#import'||document.getElementById('hq-move'))return;ready=ready||gate().then(()=>{live();nudge()});await ready;if(document.getElementById('hq-move'))return;
  const w=el('div',{id:'hq-move'});w.style.cssText=css;const f=el('div');f.style.cssText='display:grid;gap:14px;width:min(360px,86vw)';const h=el('h1',{},'Bring your data in');h.style.cssText='font-weight:500;font-size:30px;margin:0';
  const m=el('p',{},'Pick the file life-hq-data.json. Nothing already here is lost.');m.style.margin='0';m.setAttribute('role','status');const i=el('input',{type:'file',accept:'.json,application/json'});i.setAttribute('aria-label','Data file');
  const b=el('button',{},'Back to the app');b.style.cssText='text-align:center;padding:12px 14px;border-radius:14px;border:0;background:#16171b;color:#fff;font:inherit;cursor:pointer';b.onclick=()=>{history.replaceState(null,'','#home');location.reload()};
@@ -550,7 +554,7 @@ const mover=async()=>{if(location.hash!=='#import'||document.getElementById('hq-
   catch(e){console.error(e);m.textContent=e.message==='file'||e instanceof SyntaxError?'That is not the right file.':'It stopped after '+done+' records. Pick the file again to carry on.';i.value='';i.disabled=false}b.disabled=false}};
 addEventListener('hashchange',mover);document.readyState==='loading'?document.addEventListener('DOMContentLoaded',mover):mover();
 window.hqSignOut=()=>sb.auth.signOut().then(()=>location.reload());
-window.claude={use:async n=>{ready=ready||gate().then(live);await ready;return n==='db'?db:null}};})();
+window.claude={use:async n=>{ready=ready||gate().then(()=>{live();nudge()});await ready;return n==='db'?db:null}};})();
 </script>
 <script>
 try{if(localStorage.getItem('hq-th')==='dark')document.documentElement.dataset.th='dark'}catch{}
