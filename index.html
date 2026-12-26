@@ -419,6 +419,31 @@ button.ch-s{cursor:pointer;transition:transform .25s}button.ch-s:hover{transform
 .ch-np{padding:16px 18px;display:grid;gap:10px}.ch-np h3{margin:2px 0 0}
 .ch-lvb{display:flex;gap:6px}.ch-lvb i{flex:1;height:6px;border-radius:4px;background:currentColor;opacity:.12}.ch-lvb i[data-on=true]{background:var(--or);opacity:1}
 @media(max-width:720px){.ch-tree{grid-auto-flow:column;grid-auto-columns:64%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.ch-br{scroll-snap-align:start}}
+.ch-map{position:relative;padding:0;overflow:hidden;height:min(72vh,680px);min-height:420px}
+.ch-map svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.ch-map svg:active{cursor:grabbing}
+.ch-mr{fill:none;stroke:currentColor;stroke-opacity:.06;stroke-dasharray:2 7}
+.ch-ml{fill:none;stroke:currentColor;stroke-opacity:.13;stroke-width:2;stroke-dasharray:3 6}
+.ch-ml[data-on=true]{stroke:var(--or);stroke-opacity:.55;stroke-dasharray:none;stroke-width:2.2}
+.ch-map text{text-anchor:middle;fill:currentColor;font:600 15px/1 inherit;pointer-events:none}
+.ch-map text.x{font:500 10.5px/1 ui-monospace,monospace;opacity:.55;letter-spacing:.04em;text-transform:uppercase}
+.ch-mh circle{fill:color-mix(in srgb,var(--bgc,#fff) 70%,transparent);stroke:currentColor;stroke-opacity:.14}
+.ch-my .h{fill:var(--or);opacity:.1}.ch-my .b{fill:color-mix(in srgb,var(--or) 26%,var(--bgc,#fff))}.ch-my text:first-of-type{font-size:30px;font-weight:500}
+.ch-mn{cursor:pointer;outline:0}
+.ch-mb{transform-box:fill-box;transform-origin:center;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.ch-mn:hover .ch-mb,.ch-mn:focus-visible .ch-mb{transform:scale(1.1)}
+.ch-mn .h{fill:var(--or);opacity:calc(var(--l,0)*.035)}
+.ch-mn .b{fill:color-mix(in srgb,var(--or) calc(var(--l,0)*8%),color-mix(in srgb,var(--bgc,#fff) 82%,transparent));stroke:currentColor;stroke-opacity:.1}
+.ch-mn .t{fill:none;stroke:currentColor;stroke-opacity:.1;stroke-width:3}
+.ch-mn .a{fill:none;stroke:var(--or);stroke-width:3;stroke-linecap:round}
+.ch-mn .n{font-size:18px}.ch-mn .l{font-weight:500;font-size:14.5px}
+.ch-mn .lk{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ch-mn[data-lv="1"]{--l:1}.ch-mn[data-lv="2"]{--l:2}.ch-mn[data-lv="3"]{--l:3}.ch-mn[data-lv="4"]{--l:4}.ch-mn[data-lv="5"]{--l:5}
+.ch-mn[data-open=false]{opacity:.45}.ch-mn[data-open=false] .b,.ch-mn[data-sug=true] .b{fill:none;stroke-dasharray:3 4;stroke-opacity:.4}
+.ch-mn[data-sug=true] .b{stroke:var(--or);stroke-opacity:.9}.ch-mn[data-sug=true] .n{fill:var(--or)}
+.ch-mn[data-sel=true] .b{stroke:var(--or);stroke-opacity:1;stroke-width:2.5}
+.ch-mz{position:absolute;right:12px;bottom:12px;display:grid;gap:6px}
+@media(max-width:720px){.ch-map{height:62vh}}
 
 html{overflow:clip}body{position:fixed;inset:0;width:100%}
 @keyframes pin{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}#main.tin{animation:pin .42s cubic-bezier(.2,.8,.2,1)!important}
@@ -2162,10 +2187,10 @@ const CHM={gym:['sessions this week',chGym],focus:['focus hours this week',chFoc
 const chProg=g=>{const m=g.metric||{},M=CHM[m.k];if(M&&+m.target>0){const v=M[1]();return{f:Math.min(1,v/+m.target),t:v+' of '+m.target+' '+M[0]}}const s=chSteps(g);return{f:s.all?s.done/s.all:0,t:s.all?s.done+' of '+s.all+' steps':'Plan not built yet'}};
 /* suggestions from the person's own numbers, never typed */
 const chSug=()=>{const have=new Set(chGoals().map(g=>g.title.toLowerCase())),o=[],gy=chGym(),fh=chFocusH(),fg=+(set().fgoal||6),jn=chJn(7);
- if(gy<5)o.push({title:'Train five days a week for four weeks',why:gy+' session'+(gy===1?'':'s')+' in the last 7 days. Push, pull, legs, upper, lower.',metric:{k:'gym',target:5}});
+ if(gy<5)o.push({title:'Train five days a week for four weeks',why:gy+' session'+(gy===1?'':'s')+' in the last 7 days.',metric:{k:'gym',target:5}});
  if(fh<fg)o.push({title:'Reach '+fg+' focus hours a week',why:fh+' h so far this week.',metric:{k:'focus',target:fg}});
  if(jn<5)o.push({title:'Write a short journal every night for two weeks',why:jn?jn+' nights this week.':'Not started yet.',metric:{k:'journal',target:7}});
- o.push({title:'Finish one book this month',why:'Fifteen minutes a night is enough.'},{title:'Play sport twice a week',why:'Football at the weekend, a racket sport midweek. A week without it never counts against you.'});
+ o.push({title:'Finish one book this month',why:'Fifteen minutes a night is enough.'},{title:'Play sport twice a week',why:'Any sport you enjoy. A week without it never counts against you.'});
  Object.values(D.life||{}).forEach(L=>(L&&L.goals||[]).filter(x=>x&&!x.done&&x.t).slice(0,2).forEach(x=>o.push({title:String(x.t).slice(0,90),why:'From your own notes.'})));
  return o.filter(s=>!have.has(s.title.toLowerCase())).slice(0,6)};
 const chTpl=t=>({coach:'Small steps, every day. I will hand you the next one when the last is done.',watch:'Skipping two days in a row.',daily:'',phases:[{t:'Start',steps:[{t:'Decide the smallest version of "'+t+'" you can do today',mins:10},{t:'Do it once',mins:20},{t:'Pick the time of day it will happen',mins:5}]},{t:'Build',steps:[{t:'Repeat it three days running',mins:20},{t:'Make it slightly harder',mins:25}]},{t:'Hold',steps:[{t:'Look back: what worked, what did not',mins:10}]}]});
@@ -2173,7 +2198,7 @@ const chClean=v=>{const P=(Array.isArray(v&&v.phases)?v.phases:[]).slice(0,4).ma
  return P.length?{coach:String(v.coach||'').slice(0,220),watch:String(v.watch||'').slice(0,140),daily:String(v.daily||'').slice(0,80),phases:P}:null};
 const chFacts=()=>`gym sessions in the last 7 days: ${chGym()}; focus hours this week: ${chFocusH()}; journal nights this week: ${chJn(7)}; active goals: ${chGoals().filter(g=>g.state==='on').map(g=>g.title).join('; ')||'none'}`;
 async function chTake(s){const id=chId(),g={title:String(s.title).slice(0,120),why:String(s.why||'').slice(0,200),metric:s.metric||null,state:'on',src:s.src||'suggested',created:new Date().toISOString(),plan:null};chPut('goals',id,g);S.chG=id;S.chBusy=id;draw();
- const v=await chAI(`You are an expert personal coach inside this person's private life app. They just took on a goal. Build the full package that gets them there: a real plan a world-class coach in this exact field would give, concrete and specific, never generic advice. Steps are single actions that fit in one sitting and are fed to them one at a time, so each must stand alone and say exactly what to do.  Make each step feel worth doing.\n\nGOAL: ${g.title}\nABOUT THEM: ${chFacts()}\n\nAnswer with JSON only: {"coach":"two short sentences in your voice as their coach: the approach and why it will work for them","phases":[{"t":"phase name","steps":[{"t":"one concrete action","mins":20}]}],"daily":"one tiny daily action under 8 words, or empty","watch":"the one thing most likely to derail them"}. Three phases, three or four steps each.`,'Your coach is building the plan');
+ const v=await chAI(`You are an expert personal coach inside this person's private life app. They just took on a goal. Build the full package that gets them there: a real plan a world-class coach in this exact field would give, concrete and specific, never generic advice. Steps are single actions that fit in one sitting and are fed to them one at a time, so each must stand alone and say exactly what to do.  Make each step feel worth doing.\n\nGOAL: ${g.title}\nABOUT THEM: busy, uses the app daily. ${chFacts()}\n\nAnswer with JSON only: {"coach":"two short sentences in your voice as their coach: the approach and why it will work for them","phases":[{"t":"phase name","steps":[{"t":"one concrete action","mins":20}]}],"daily":"one tiny daily action under 8 words, or empty","watch":"the one thing most likely to derail them"}. Three phases, three or four steps each.`,'Your coach is building the plan');
  chPut('goals',id,{...D.goals[id],plan:chClean(v)||chTpl(g.title),built:v?'ai':'rule'});S.chBusy='';chFeed();say('Plan ready');draw()}
 /* the next step of every goal is already in today's tasks; finishing the task finishes the step */
 function chFeed(){if(!ready||!got.goals||!got.tasks)return;chGoals().filter(g=>g.state==='on'&&g.plan).forEach(g=>{const P=JSON.parse(JSON.stringify(g.plan));let ch=0,fed=0;
@@ -2264,24 +2289,58 @@ const chTree=()=>{const W=Object.values(D.workouts||{}).filter(w=>w&&!w.off&&w.d
   ['life','Life',[['plan','Getting things done',td*5,'Every finished task.'],['thru','Follow-through',(()=>{try{return tkRun(L)}catch{return 0}})()*20,'Days in a row with something finished.','plan'],['disc','Daily discipline',Object.values(D.habits||{}).filter(h=>h&&!h.off).reduce((a,h)=>a+(h.days||[]).length,0)*3,'Every habit you tick.'],['care','Self-care',chHd(/skin/i)*8,'Skin care days.','disc']]]];
  const mine=Object.values(D.skills||{}).filter(s=>s&&s.kind==='skill'&&s.state!=='no'&&!CHS.some(c=>c[0].toLowerCase()===String(s.title).toLowerCase()));
  if(mine.length)B.push(['yours','Yours',mine.map(s=>['s:'+s.title,s.title,(s.habit&&D.habits[s.habit]?(D.habits[s.habit].days||[]).length:0)*15+(s.state==='done'?200:0),s.why||'Each day you practise.',null,s.title])]);
+ var sugT=new Set(mine.filter(s=>s.state==='want').map(s=>'s:'+s.title));
  const N={};B.forEach(([b,bt,ns])=>ns.forEach(([id,t,xp,how,req,train])=>{N[id]={id,t,b,xp:Math.round(xp||0),how,req:req||'',train:train||''}}));
- Object.values(N).forEach(n=>{n.lv=chLv(n.xp);n.f=chLf(n.xp)});Object.values(N).forEach(n=>{n.open=!n.req||!N[n.req]||N[n.req].lv>=2});
+ Object.values(N).forEach(n=>{n.lv=chLv(n.xp);n.f=chLf(n.xp)});Object.values(N).forEach(n=>{n.sug=typeof sugT!=='undefined'&&sugT.has(n.id)});Object.values(N).forEach(n=>{n.open=!n.req||!N[n.req]||N[n.req].lv>=2});
  const tot=Object.values(N).reduce((a,n)=>a+n.xp,0);return{B,N,tot}};
 const chLevels=()=>{if(!ready||!got.live)return;const{N}=chTree(),old=(D.live.tree&&D.live.tree.lv)||null,lv={};let up='';Object.values(N).forEach(n=>{lv[n.id]=n.lv;if(old&&n.lv>(old[n.id]||0))up=n.t+' reached level '+n.lv});
  if(!old||JSON.stringify(old)!==JSON.stringify(lv)){lsave('tree',{kind:'tree',lv});if(up){S.chUp=Date.now();say('Level up. '+up)}}};
 const chNode=(n,sel)=>`<button class="ch-n" data-ch="node|${E(n.id)}" data-open="${n.open}" data-lv="${Math.min(5,n.lv)}" aria-pressed="${sel}" aria-label="${E(n.t)}, ${n.open?'level '+n.lv:'locked'}"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="3"/>${n.open?`<circle cx="22" cy="22" r="19" fill="none" stroke="var(--or)" stroke-width="3" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="${(119.4*(1-n.f)).toFixed(1)}" transform="rotate(-90 22 22)"/>`:''}</svg><span class="ch-nl">${n.open?n.lv:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"/></svg>'}</span><span class="ch-nt">${E(n.t)}</span></button>`;
 const chVTree=()=>{const{B,N,tot}=chTree(),L=chLv(tot/4),f=chLf(tot/4),sel=N[S.chN]||null,near=Object.values(N).filter(n=>n.open&&n.lv<10).sort((a,b)=>(CHX[a.lv+1]-a.xp)-(CHX[b.lv+1]-b.xp))[0],lock=Object.values(N).find(n=>!n.open);
- const tr=n=>{const s=n.train&&chSkD(n.train).s;return n.train&&n.open?(s&&s.state==='on'?'<span class="tag ok">In training, on your Now screen</span>':`<button class="btn" data-ch="train|${E(n.id)}">Train this daily</button>`):''};
+ const tr=n=>{if(n.sug)return`<button class="btn" data-ch="son|${E(n.t)}">Add and train daily</button><button class="btn q" data-ch="sno|${E(n.t)}">Not for me</button>`;const s=n.train&&chSkD(n.train).s;return n.train&&n.open?(s&&s.state==='on'?'<span class="tag ok">In training, on your Now screen</span>':`<button class="btn" data-ch="train|${E(n.id)}">Train this daily</button>`):''};
  return`<section class="g ch-hero">${chRing(f,84)}<div><span class="k mut">Level ${L} · ${CHR[Math.min(L,CHR.length-1)]}</span><b class="ch-xp">${tot} XP</b><span class="sm mut">${near?`Closest level up: ${E(near.t)}, ${CHX[near.lv+1]-near.xp} XP to go`:''}${lock&&N[lock.req]?` · ${E(N[lock.req].t)} level 2 unlocks ${E(lock.t)}`:''}</span></div></section>
- ${sel?`<section class="g ch-np"><div class="row sp"><span><span class="k mut">${sel.open?'Level '+sel.lv+' · '+sel.xp+' XP':'Locked'}</span><h3>${E(sel.t)}</h3></span><button class="x" data-ch="node|" aria-label="Close">×</button></div><p class="sm">${sel.open?E(sel.how)+(sel.lv<10?' '+(CHX[sel.lv+1]-sel.xp)+' XP to level '+(sel.lv+1)+'.':''):`Reach level 2 in ${E((N[sel.req]||{}).t||'')} to unlock this.`}</p><div class="ch-lvb">${[1,2,3,4,5].map(i=>`<i data-on="${sel.lv>=i}"></i>`).join('')}</div><div class="row ch-ac">${tr(sel)}${sel.open?`<button class="btn q" data-coach="${E('Skill: '+sel.t+'. They are level '+sel.lv+'. How it grows: '+sel.how)}">Coach me</button>`:''}</div></section>`:''}
- <div class="ch-tree">${B.map(([b,bt,ns])=>{const roots=ns.filter(x=>!x[4]),kids=id=>ns.filter(x=>x[4]===id),bx=ns.reduce((a,x)=>a+N[x[0]].xp,0);
-  return`<section class="g ch-br"><div class="ch-bh"><b>${E(bt)}</b><span class="k mut">${bx} XP</span></div>${roots.map(r=>`<div class="ch-ch">${chNode(N[r[0]],S.chN===r[0])}${kids(r[0]).map(k=>`<i class="ch-ln" data-on="${N[k[0]].open}"></i>${chNode(N[k[0]],S.chN===k[0])}`).join('')}</div>`).join('')}</section>`}).join('')}</div>
-
- <form class="g ch-f" data-chf="skill"><input name="t" maxlength="80" placeholder="Add a skill to your tree" aria-label="A skill"><button class="btn">Add</button></form>`};
+ ${sel?`<section class="g ch-np"><div class="row sp"><span><span class="k mut">${sel.sug?'Suggested by your coach':sel.open?'Level '+sel.lv+' · '+sel.xp+' XP':'Locked'}</span><h3>${E(sel.t)}</h3></span><button class="x" data-ch="node|" aria-label="Close">×</button></div><p class="sm">${sel.open?E(sel.how)+(sel.lv<10?' '+(CHX[sel.lv+1]-sel.xp)+' XP to level '+(sel.lv+1)+'.':''):`Reach level 2 in ${E((N[sel.req]||{}).t||'')} to unlock this.`}</p><div class="ch-lvb">${[1,2,3,4,5].map(i=>`<i data-on="${sel.lv>=i}"></i>`).join('')}</div><div class="row ch-ac">${tr(sel)}${sel.open?`<button class="btn q" data-coach="${E('Skill: '+sel.t+'. They are level '+sel.lv+'. How it grows: '+sel.how)}">Coach me</button>`:''}</div></section>`:''}
+ ${chMap({B,N},tot,L)}
+ <form class="g ch-f" data-chf="skill"><input name="t" maxlength="80" placeholder="Add a skill to your tree" aria-label="A skill"><button class="btn">Add</button>${sample?`<button type="button" class="btn q" data-ch="grow">${S.chBusy==='grow'?'Growing':'Grow my tree'}</button>`:''}</form>`};
 const chVShelf=()=>{const h=chVSkills(),i=h.indexOf('<p class="k mut ch-t">Reading now</p>');return i<0?'':h.slice(i)};
 document.addEventListener('click',v=>{const b=v.target.closest?.('[data-ch^="node|"],[data-ch^="train|"]');if(!b)return;const[a,x]=b.dataset.ch.split('|');
  if(a==='node'){S.chN=S.chN===x?'':x;draw()}else{const n=chTree().N[x];if(n&&n.train&&!chSkD(n.train).s){const c=CHS.find(c=>c[0]===n.train);chSkAdd('skill',n.train,'',c?c[1]:n.how,'on',1);say('Started. It is on your Now screen each night.');draw()}}});
 setTimeout(chLevels,9000);setInterval(chLevels,30000);
+/* ---------- skill map: the tree as one free-form map, drag to move, wheel or pinch to zoom ---------- */
+const CHC={x:0,y:0,k:0};
+const chPt=()=>innerWidth<600,chW0=()=>chPt()?1000:1500;
+const chLay=T=>{const P={},Lk=[],n=T.B.length,sx=chPt()?.78:1.35,sy=chPt()?1.3:.67;T.B.forEach(([b,bt,ns],i)=>{const a0=-Math.PI/2+i*2*Math.PI/n,fan=2*Math.PI/n*.33,roots=ns.filter(x=>!x[4]||!T.N[x[4]]),hub='b:'+b;
+  P[hub]={x:Math.cos(a0)*150,y:Math.sin(a0)*150,hub:1,t:bt,xp:ns.reduce((s,x)=>s+T.N[x[0]].xp,0)};Lk.push(['you',hub,1]);
+  roots.forEach((r,j)=>{const a=a0+(roots.length>1?(j/(roots.length-1)-.5)*2*fan:0),R=roots.length>4?300+(j%3)*105:roots.length>2?300+(j%2)*80:320;P[r[0]]={x:Math.cos(a)*R,y:Math.sin(a)*R};Lk.push([hub,r[0],1]);
+   const kids=ns.filter(x=>x[4]===r[0]);kids.forEach((k,m)=>{const ak=a+(kids.length>1?(m/(kids.length-1)-.5)*.22:0),Rk=R+150;P[k[0]]={x:Math.cos(ak)*Rk,y:Math.sin(ak)*Rk};Lk.push([r[0],k[0],T.N[k[0]].open?1:0])})})});
+ Object.values(P).forEach(p=>{p.x*=sx;p.y*=sy});P.you={x:0,y:0};return{P,Lk}};
+const chVB=()=>{const el=document.querySelector('.ch-map'),w=el?el.clientWidth:Math.min(innerWidth-32,1180),h=el?el.clientHeight:Math.min(innerHeight*.66,640);if(!CHC.k)CHC.k=w<600?1.7:1;const W=chW0()/CHC.k,H=W*h/w;return[CHC.x-W/2,CHC.y-H/2,W,H]};
+const chCam=()=>{const s=document.querySelector('.ch-map svg');if(s)s.setAttribute('viewBox',chVB().map(v=>v.toFixed(1)).join(' '))};
+const chWrap=t=>{const w=String(t).split(' '),o=[''];w.forEach(x=>{if((o[o.length-1]+' '+x).trim().length>15&&o[o.length-1])o.push(x);else o[o.length-1]=(o[o.length-1]+' '+x).trim()});return o.slice(0,3)};
+const chMap=(T,tot,L)=>{const{P,Lk}=chLay(T),C=2*Math.PI*27;
+ const link=([a,b,on])=>{const p=P[a],q=P[b];if(!p||!q)return'';const mx=(p.x+q.x)/2*1.04,my=(p.y+q.y)/2*1.04;return`<path class="ch-ml" data-on="${!!on}" d="M${p.x.toFixed(0)} ${p.y.toFixed(0)}Q${mx.toFixed(0)} ${my.toFixed(0)} ${q.x.toFixed(0)} ${q.y.toFixed(0)}"/>`};
+ const node=n=>{const p=P[n.id];if(!p)return'';const lb=chWrap(n.t);return`<g class="ch-mn" data-ch="node|${E(n.id)}" data-open="${n.open}" data-sug="${!!n.sug}" data-lv="${Math.min(5,n.lv)}" data-sel="${S.chN===n.id}" role="button" tabindex="0" aria-label="${E(n.t)}, ${n.sug?'suggested':n.open?'level '+n.lv:'locked'}" transform="translate(${p.x.toFixed(0)} ${p.y.toFixed(0)})"><g class="ch-mb"><circle class="h" r="40"/><circle class="b" r="30"/><circle class="s" r="30" fill="url(#chg)"/><circle class="t" r="27"/>${n.open&&!n.sug?`<circle class="a" r="27" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-n.f)).toFixed(1)}" transform="rotate(-90)"/>`:''}${n.sug?'<text class="n" y="7">+</text>':n.open?`<text class="n" y="7">${n.lv}</text>`:'<path class="lk" d="M-5 -1v-3a5 5 0 0 1 10 0v3M-7 -1h14v10h-14z"/>'}</g>${lb.map((l,i)=>`<text class="l" y="${54+i*17}">${E(l)}</text>`).join('')}</g>`};
+ return`<div class="g ch-map"><svg viewBox="${chVB().map(v=>v.toFixed(1)).join(' ')}" role="group" aria-label="Your skill map. Drag to move, scroll or pinch to zoom."><defs><radialGradient id="chg" cx="35%" cy="28%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+ ${[150,320,470].map(r=>`<ellipse class="ch-mr" rx="${r*(chPt()?.78:1.35)}" ry="${r*(chPt()?1.3:.67)}"/>`).join('')}${Lk.map(link).join('')}
+ ${T.B.map(([b,bt])=>{const p=P['b:'+b];return`<g class="ch-mh" transform="translate(${p.x.toFixed(0)} ${p.y.toFixed(0)})"><circle r="34"/><text y="-1">${E(bt)}</text><text class="x" y="14">${p.xp} XP</text></g>`}).join('')}
+ <g class="ch-my"><circle class="h" r="62"/><circle class="b" r="50"/><circle r="50" fill="url(#chg)"/><text y="-4">${L}</text><text class="x" y="16">${E(CHR[Math.min(L,CHR.length-1)])}</text></g>
+ ${Object.values(T.N).map(node).join('')}</svg><div class="ch-mz"><button class="x" data-ch="zoom|1.3" aria-label="Zoom in">+</button><button class="x" data-ch="zoom|0.77" aria-label="Zoom out">−</button><button class="x" data-ch="zoom|0" aria-label="Whole map">◎</button></div></div>`};
+async function chGrow(){S.chBusy='grow';draw();const T=chTree(),have=Object.values(T.N).map(n=>n.t).concat(Object.values(D.skills).filter(s=>s&&s.state==='no').map(s=>s.title));
+ const v=await chAI(`You are this person's coach, growing their personal skill tree in a game-like app. Suggest four new skills worth training next: small, concrete, trainable in a few minutes a day, a mix of mind, body, people and life skills, loosely linked to what they do but not narrowly. Not career or technical skills. Their tree now (skill: level): ${Object.values(T.N).map(n=>n.t+': '+n.lv).join('; ')}. ${chFacts()}\nAlready there or refused: ${have.join('; ')}\nJSON only: {"skills":[{"title":"two to four words","why":"the tiny daily practice, under 12 words"}]}`,'Growing your tree');
+ let n=0;(Array.isArray(v&&v.skills)?v.skills:[]).slice(0,4).forEach(s=>{if(s&&s.title&&!have.some(t=>t.toLowerCase()===String(s.title).toLowerCase())){const id=chSkAdd('skill',String(s.title).slice(0,40),'',s.why,'want');D.skills[id].src='ai';put('skills/'+id,D.skills[id]);n++}});S.chBusy='';say(n?n+' new skills on your map':'Nothing new this time');draw()}
+{let st=null,moved=0;const P=new Map(),box=e=>e.target.closest?.('.ch-map svg');
+ document.addEventListener('pointerdown',e=>{const s=box(e);if(!s)return;P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;st={x:CHC.x,y:CHC.y,k:CHC.k,px:e.clientX,py:e.clientY,d:0}});
+ document.addEventListener('pointermove',e=>{if(!st||!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);const s=document.querySelector('.ch-map svg');if(!s)return;const w=s.clientWidth||1;
+  if(P.size>=2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(!st.d){st.d=d;st.k=CHC.k}CHC.k=Math.max(.6,Math.min(4,st.k*d/st.d));moved=9;chCam();return}
+  const dx=e.clientX-st.px,dy=e.clientY-st.py;if(Math.abs(dx)+Math.abs(dy)>6)moved=9;if(moved){const u=chW0()/CHC.k/w;CHC.x=Math.max(-700,Math.min(700,st.x-dx*u));CHC.y=Math.max(-700,Math.min(700,st.y-dy*u));chCam()}});
+ const up=e=>{P.delete(e.pointerId);if(!P.size){st=null;if(moved)setTimeout(()=>moved=0,60)}else if(st)st.d=0};document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+ document.addEventListener('click',e=>{if(moved&&box(e)){e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('wheel',e=>{const s=box(e);if(!s)return;e.preventDefault();const r=s.getBoundingClientRect(),vb=chVB(),mx=vb[0]+(e.clientX-r.left)/r.width*vb[2],my=vb[1]+(e.clientY-r.top)/r.height*vb[3],k=Math.max(.6,Math.min(4,CHC.k*(e.deltaY<0?1.12:.89))),f=CHC.k/k;CHC.x=mx+(CHC.x-mx)*f;CHC.y=my+(CHC.y-my)*f;CHC.k=k;chCam()},{passive:false});
+ document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest?.('.ch-mn');if(g){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+ document.addEventListener('click',v=>{const b=v.target.closest?.('[data-ch^="zoom|"],[data-ch="grow"],[data-ch^="sno|"],[data-ch^="son|"]');if(!b)return;const[a,x]=b.dataset.ch.split('|');
+  if(a==='zoom'){if(+x)CHC.k=Math.max(.6,Math.min(4,CHC.k*+x));else{CHC.x=0;CHC.y=0;CHC.k=1}chCam()}
+  else if(a==='grow')chGrow();
+  else{const e=Object.entries(D.skills).find(([i,s])=>s&&s.kind==='skill'&&s.title===x);if(!e)return;const[id,s]=e;if(a==='sno')chPut('skills',id,{...s,state:'no'});else{const h=tkId();tkPut('habits',h,{title:String(s.title).slice(0,40),perWeek:7,days:[],tod:'night',icon:'spark',src:'skill',created:iso()});chPut('skills',id,{...s,state:'on',habit:h});say('Started. It is on your Now screen each night.')}S.chN='';draw()}});}
 
 V.today=V.home;V.home=()=>`<div class="land"><h1><span class="shx" data-sh="hi">Hello,<br><b>Amith.</b></span></h1><p class="k mut"><span class="shx" data-sh="date">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</span></p></div>`;PG.push(['today','Overview','M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z']);PH.splice(0,PH.length,'home','today','tasks','health');
 PH.splice(0,PH.length,'today','focus','tasks','health');
