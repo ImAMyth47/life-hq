@@ -1,7 +1,7 @@
 {
   "id": "/life-hq/",
-  "name": "Life HQ",
-  "short_name": "Life HQ",
+  "name": "MythosHQ",
+  "short_name": "MythosHQ",
   "description": "A private life dashboard.",
   "start_url": "./",
   "scope": "./",
